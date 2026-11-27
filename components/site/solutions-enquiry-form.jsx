@@ -1,6 +1,9 @@
 "use client"
 
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Send } from "lucide-react"
+import { submitEnquiry } from "@/lib/submit-enquiry"
 import { Button } from "@/components/ui/button"
 
 const fieldCls =
@@ -8,28 +11,32 @@ const fieldCls =
 const labelCls = "mb-2 block text-sm font-medium text-foreground"
 
 export default function SolutionsEnquiryForm() {
-  const handleSubmit = (e) => {
+  const router = useRouter()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(false)
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    const data = new FormData(e.currentTarget)
-    const get = (k) => data.get(k) || ""
-    const subject = `New enquiry from ${get("name") || "PayNext solutions page"}`
-    const body = [
-      `Name: ${get("name")}`,
-      `Work Email: ${get("email")}`,
-      `Organisation: ${get("company") || "-"}`,
-      `Phone: ${get("phone") || "-"}`,
-      `Interested in: ${get("interest") || "-"}`,
-      "",
-      "Message:",
-      get("message"),
-    ].join("\n")
-    window.location.href = `mailto:info@paynext.co.in?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`
+    setBusy(true)
+    setError(false)
+    const fields = Object.fromEntries(new FormData(e.currentTarget))
+    try {
+      const via = await submitEnquiry(fields, "Solutions page")
+      setTimeout(() => router.push(`/thank-you${via === "email" ? "?via=email" : ""}`), via === "email" ? 600 : 0)
+    } catch {
+      setError(true)
+      setBusy(false)
+    }
   }
 
   return (
     <form onSubmit={handleSubmit}>
+      {error && (
+        <p role="alert" className="mb-4 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-foreground">
+          Sorry, your message could not be sent. Please email{" "}
+          <a href="mailto:info@paynext.co.in" className="font-semibold text-brand hover:underline">info@paynext.co.in</a>.
+        </p>
+      )}
       <div className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
@@ -94,8 +101,8 @@ export default function SolutionsEnquiryForm() {
             required
           ></textarea>
         </div>
-        <Button type="submit" size="lg" className="min-h-11 w-full">
-          Send Message
+        <Button type="submit" size="lg" className="min-h-11 w-full" disabled={busy}>
+          {busy ? "Sending..." : "Send Message"}
           <Send aria-hidden="true" />
         </Button>
       </div>

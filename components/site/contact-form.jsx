@@ -1,7 +1,9 @@
 "use client"
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { Send } from 'lucide-react'
+import { submitEnquiry } from '@/lib/submit-enquiry'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -18,26 +20,21 @@ export default function ContactForm() {
     message: '',
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [error, setError] = useState(false)
+  const router = useRouter()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
-    const { name, email, company, phone, interest, message } = formState
-    const subject = `New enquiry from ${name || 'PayNext website'}`
-    const body = [
-      `Name: ${name}`,
-      `Work Email: ${email}`,
-      `Organisation: ${company || '-'}`,
-      `Phone: ${phone || '-'}`,
-      `Interested in: ${interest || '-'}`,
-      '',
-      'Message:',
-      message,
-    ].join('\n')
-    window.location.href = `mailto:info@paynext.co.in?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setIsSubmitting(false)
-    setIsSubmitted(true)
+    setError(false)
+    try {
+      const via = await submitEnquiry(formState, 'Contact page')
+      // Give the mail app a moment to open before leaving the page.
+      setTimeout(() => router.push(`/thank-you${via === 'email' ? '?via=email' : ''}`), via === 'email' ? 600 : 0)
+    } catch {
+      setError(true)
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -47,18 +44,13 @@ export default function ContactForm() {
         Solutions Team Response Time: 24–48 Hours
       </p>
 
-      {isSubmitted ? (
-        <div className="text-center py-12">
-          <div className="w-16 h-16 rounded-full bg-growth/15 flex items-center justify-center mx-auto mb-4">
-            <Send className="h-8 w-8 text-growth" aria-hidden="true" />
-          </div>
-          <h3 className="text-xl font-semibold text-foreground mb-2">Your email is ready</h3>
-          <p className="text-muted-foreground">
-            <a href="mailto:info@paynext.co.in" className="font-semibold text-brand hover:underline">info@paynext.co.in</a>
-            {' '}· Solutions Team Response Time: 24–48 Hours
-          </p>
-        </div>
-      ) : (
+      {error && (
+        <p role="alert" className="mb-6 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-foreground">
+          Sorry, your message could not be sent. Please email{' '}
+          <a href="mailto:info@paynext.co.in" className="font-semibold text-brand hover:underline">info@paynext.co.in</a>.
+        </p>
+      )}
+      {(
         <form onSubmit={handleSubmit}>
           <FieldGroup>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
