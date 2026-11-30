@@ -14,32 +14,32 @@ export const metadata = {
 export default function ThankYouPage() {
   return (
     <section className="pt-[76px]">
-      <div className="hero-violet relative overflow-hidden rounded-b-[2.5rem] pb-20 pt-16 sm:pb-24 sm:pt-20">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/[0.06]" />
+      <div className="hero-soft relative overflow-hidden rounded-b-[2.5rem] border-b border-border pb-20 pt-16 sm:pb-24 sm:pt-20">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/[0.05]" />
         <Container className="relative text-center">
           <Reveal variant="scale">
-            <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25">
-              <CheckCircle2 className="h-10 w-10 text-white" aria-hidden="true" />
+            <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-brand-soft ring-1 ring-border">
+              <CheckCircle2 className="h-10 w-10 text-brand" aria-hidden="true" />
             </span>
           </Reveal>
-          <Reveal as="h1" delay={0.08} className="mt-7 text-4xl leading-tight text-white sm:text-5xl">
+          <Reveal as="h1" delay={0.08} className="mt-7 text-4xl leading-tight text-foreground sm:text-5xl">
             Thank you
           </Reveal>
           <Reveal delay={0.16}>
-            <Suspense fallback={<p className="mx-auto mt-5 max-w-xl text-lg text-white/90">{contact.response}</p>}>
+            <Suspense fallback={<p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">{contact.response}</p>}>
               <ThankYouNote />
             </Suspense>
           </Reveal>
           <Reveal delay={0.24} className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
               href="/"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#4F00CD] shadow-[0_10px_30px_rgba(18,8,46,0.25)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_10px_24px_-10px_rgba(106,27,234,0.5)] transition-transform hover:-translate-y-0.5"
             >
               PayNext <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
               href="/products"
-              className="inline-flex min-h-12 items-center rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex min-h-12 items-center rounded-full border border-border bg-card px-6 text-sm font-semibold text-foreground transition-colors hover:border-brand hover:text-brand"
             >
               Core Platforms Overview
             </Link>

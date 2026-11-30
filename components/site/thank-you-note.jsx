@@ -8,11 +8,11 @@ import { contact } from "@/lib/site-content"
 export default function ThankYouNote() {
   const viaEmail = useSearchParams().get("via") === "email"
   return (
-    <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/90">
+    <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
       {viaEmail ? (
         <>
           Your enquiry is ready in your email app. Please press Send so it reaches{" "}
-          <a href={`mailto:${contact.email}`} className="font-semibold text-white underline underline-offset-4">
+          <a href={`mailto:${contact.email}`} className="font-semibold text-brand underline underline-offset-4">
             {contact.email}
           </a>
           .

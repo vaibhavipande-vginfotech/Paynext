@@ -103,19 +103,19 @@ export default function AboutPage() {
         aside={
           // Design 1 "About" hero: stat cards on the right
           <div>
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-white/85">Trust &amp; Scale Metrics</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-brand">Trust &amp; Scale Metrics</p>
             <dl className="grid grid-cols-2 gap-3">
               {stats.map((s) => (
-                <div key={s.label} className="rounded-2xl bg-white p-5 text-[#1A1033] shadow-[0_16px_40px_-20px_rgba(18,8,46,0.5)]">
-                  <dd className="whitespace-nowrap text-2xl font-bold text-[#6A1BEA] sm:text-3xl"><CountUp value={s.value} /></dd>
-                  <dt className="mt-1 text-xs text-[#574F70]">{s.label}</dt>
+                <div key={s.label} className="rounded-2xl bg-card p-5 text-foreground ring-1 ring-border shadow-[0_16px_40px_-24px_rgba(26,16,51,0.25)]">
+                  <dd className="whitespace-nowrap text-2xl font-bold text-brand sm:text-3xl"><CountUp value={s.value} /></dd>
+                  <dt className="mt-1 text-xs text-muted-foreground">{s.label}</dt>
                 </div>
               ))}
             </dl>
             <ul className="mt-4 flex flex-wrap gap-2">
               {statsExtra.map((s) => (
-                <li key={s} className="flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/20">
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" /> {s}
+                <li key={s} className="flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-foreground ring-1 ring-border">
+                  <Check className="h-3.5 w-3.5 text-growth" aria-hidden="true" /> {s}
                 </li>
               ))}
             </ul>

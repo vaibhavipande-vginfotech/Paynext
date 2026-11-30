@@ -160,7 +160,7 @@ export default function HomePage() {
       {/* PAYNEXT+ — Classic violet panel with the five pillars */}
       <section className="py-24">
         <Container>
-          <Reveal variant="scale" className="hero-violet scroll-zoom relative overflow-hidden rounded-[2rem] px-6 py-14 sm:px-12">
+          <Reveal variant="scale" className="panel-deep scroll-zoom relative overflow-hidden rounded-[2rem] px-6 py-14 sm:px-12">
             <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-white/[0.07]" />
             <div className="relative">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/85">
