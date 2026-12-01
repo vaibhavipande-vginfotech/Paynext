@@ -3,7 +3,8 @@
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Send } from "lucide-react"
-import { submitEnquiry } from "@/lib/submit-enquiry"
+import { submitEnquiry, MAX } from "@/lib/submit-enquiry"
+import HoneypotField from "@/components/site/honeypot-field"
 import { Button } from "@/components/ui/button"
 
 const fieldCls =
@@ -30,7 +31,8 @@ export default function SolutionsEnquiryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} className="relative">
+      <HoneypotField />
       {error && (
         <p role="alert" className="mb-4 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-foreground">
           Sorry, your message could not be sent. Please email{" "}
@@ -43,7 +45,7 @@ export default function SolutionsEnquiryForm() {
             <label htmlFor="sol-name" className={labelCls}>
               Full Name
             </label>
-            <input id="sol-name" type="text" name="name" className={fieldCls} placeholder="John Doe" required />
+            <input id="sol-name" type="text" name="name" maxLength={MAX.name} className={fieldCls} placeholder="John Doe" required />
           </div>
           <div>
             <label htmlFor="sol-email" className={labelCls}>
@@ -52,7 +54,7 @@ export default function SolutionsEnquiryForm() {
             <input
               id="sol-email"
               type="email"
-              name="email"
+              name="email" maxLength={MAX.email}
               className={fieldCls}
               placeholder="john@yourbank.com"
               required
@@ -64,13 +66,13 @@ export default function SolutionsEnquiryForm() {
             <label htmlFor="sol-company" className={labelCls}>
               Organisation Name
             </label>
-            <input id="sol-company" type="text" name="company" className={fieldCls} placeholder="Your Bank / Fintech" />
+            <input id="sol-company" type="text" name="company" maxLength={MAX.company} className={fieldCls} placeholder="Your Bank / Fintech" />
           </div>
           <div>
             <label htmlFor="sol-phone" className={labelCls}>
               Phone Number
             </label>
-            <input id="sol-phone" type="tel" name="phone" className={fieldCls} placeholder="+91 98765 43210" />
+            <input id="sol-phone" type="tel" name="phone" maxLength={MAX.phone} className={fieldCls} placeholder="+91 98765 43210" />
           </div>
         </div>
         <div>
@@ -94,7 +96,7 @@ export default function SolutionsEnquiryForm() {
           </label>
           <textarea
             id="sol-message"
-            name="message"
+            name="message" maxLength={MAX.message}
             rows={5}
             className={fieldCls}
             placeholder="Tell us about your payment requirements..."

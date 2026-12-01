@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Send } from 'lucide-react'
-import { submitEnquiry } from '@/lib/submit-enquiry'
+import { submitEnquiry, HONEYPOT, MAX } from '@/lib/submit-enquiry'
+import HoneypotField from '@/components/site/honeypot-field'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
@@ -27,8 +28,9 @@ export default function ContactForm() {
     e.preventDefault()
     setIsSubmitting(true)
     setError(false)
+    const trap = e.currentTarget.elements[HONEYPOT]?.value
     try {
-      const via = await submitEnquiry(formState, 'Contact page')
+      const via = await submitEnquiry({ ...formState, [HONEYPOT]: trap }, 'Contact page')
       // Give the mail app a moment to open before leaving the page.
       setTimeout(() => router.push(`/thank-you${via === 'email' ? '?via=email' : ''}`), via === 'email' ? 600 : 0)
     } catch {
@@ -51,7 +53,8 @@ export default function ContactForm() {
         </p>
       )}
       {(
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="relative">
+          <HoneypotField />
           <FieldGroup>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Field>
@@ -60,6 +63,7 @@ export default function ContactForm() {
                   className="h-11"
                   id="contact-name"
                   name="name"
+                  maxLength={MAX.name}
                   placeholder="John Doe"
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
@@ -72,6 +76,7 @@ export default function ContactForm() {
                   className="h-11"
                   id="contact-email"
                   name="email"
+                  maxLength={MAX.email}
                   type="email"
                   placeholder="john@yourbank.com"
                   value={formState.email}
@@ -87,6 +92,7 @@ export default function ContactForm() {
                   className="h-11"
                   id="contact-company"
                   name="company"
+                  maxLength={MAX.company}
                   placeholder="Your Bank / Fintech"
                   value={formState.company}
                   onChange={(e) => setFormState({ ...formState, company: e.target.value })}
@@ -98,6 +104,7 @@ export default function ContactForm() {
                   className="h-11"
                   id="contact-phone"
                   name="phone"
+                  maxLength={MAX.phone}
                   type="tel"
                   placeholder="+91 98765 43210"
                   value={formState.phone}
@@ -131,6 +138,7 @@ export default function ContactForm() {
               <Textarea
                 id="contact-message"
                 name="message"
+                maxLength={MAX.message}
                 placeholder=""
                 rows={5}
                 value={formState.message}
