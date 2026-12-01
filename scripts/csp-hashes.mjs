@@ -11,7 +11,11 @@ import { createHash } from "node:crypto"
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
-const OUT = new URL("../out/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")
+const dir = (rel) => new URL(rel, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")
+// out/ = the static export (any static host); .next/server/app/ = the copies Vercel's Next.js builder serves.
+const ROOTS = [dir("../out/"), dir("../.next/server/app/")].filter((d) => {
+  try { return statSync(d).isDirectory() } catch { return false }
+})
 const EXECUTABLE = /^\s*$|^\s*type\s*=\s*["']?(text\/javascript|module|application\/javascript)["']?\s*$/i
 
 function htmlFiles(dir) {
@@ -23,7 +27,8 @@ function htmlFiles(dir) {
 
 let pages = 0
 let total = 0
-for (const file of htmlFiles(OUT)) {
+if (ROOTS.length === 0) throw new Error("CSP: no build output found")
+for (const file of ROOTS.flatMap(htmlFiles)) {
   let html = readFileSync(file, "utf8")
   if (html.includes('http-equiv="Content-Security-Policy"')) continue // already processed
   const hashes = new Set()
@@ -51,4 +56,4 @@ for (const file of htmlFiles(OUT)) {
   pages++
   total += hashes.size
 }
-console.log(`CSP: hashed ${total} inline scripts across ${pages} pages`)
+console.log(`CSP: hashed ${total} inline scripts across ${pages} pages in ${ROOTS.length} folder(s)`)
