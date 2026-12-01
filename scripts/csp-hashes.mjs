@@ -1,0 +1,54 @@
+// Post-build step (runs after `next build`, locally and on Vercel).
+//
+// Removes the need for script-src 'unsafe-inline': every inline <script> Next.js writes into each
+// exported page (page data, theme switcher) is hashed (SHA-256), and the page gets a
+// <meta http-equiv="Content-Security-Policy"> that allows only those exact scripts plus same-origin
+// script files. Any injected script (XSS) has no matching hash and is blocked by the browser.
+//
+// The HTTP header policy in vercel.json holds everything a <meta> policy cannot (frame-ancestors, etc.)
+// and deliberately has no script-src, so the per-page hash list below is what governs scripts.
+import { createHash } from "node:crypto"
+import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { join } from "node:path"
+
+const OUT = new URL("../out/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")
+const EXECUTABLE = /^\s*$|^\s*type\s*=\s*["']?(text\/javascript|module|application\/javascript)["']?\s*$/i
+
+function htmlFiles(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name)
+    return statSync(p).isDirectory() ? htmlFiles(p) : name.endsWith(".html") ? [p] : []
+  })
+}
+
+let pages = 0
+let total = 0
+for (const file of htmlFiles(OUT)) {
+  let html = readFileSync(file, "utf8")
+  if (html.includes('http-equiv="Content-Security-Policy"')) continue // already processed
+  const hashes = new Set()
+  for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
+    const attrs = m[1].replace(/\s(id|nonce|async|defer|crossorigin)(=("[^"]*"|'[^']*'|[^\s>]+))?/gi, "")
+    if (!EXECUTABLE.test(attrs)) continue // JSON-LD and other data blocks never execute
+    hashes.add(`'sha256-${createHash("sha256").update(m[2], "utf8").digest("base64")}'`)
+  }
+  const policy = [
+    "default-src 'self'",
+    `script-src 'self' ${[...hashes].join(" ")}`.trim(),
+    "script-src-attr 'none'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self' data:",
+    "connect-src 'self' https://formspree.io https://api.web3forms.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join("; ")
+  const meta = `<meta http-equiv="Content-Security-Policy" content="${policy}"/>`
+  if (!/<head[^>]*>/.test(html)) throw new Error(`No <head> in ${file}`)
+  html = html.replace(/<head[^>]*>/, (tag) => tag + meta) // first thing in <head>, before any script
+  writeFileSync(file, html)
+  pages++
+  total += hashes.size
+}
+console.log(`CSP: hashed ${total} inline scripts across ${pages} pages`)
