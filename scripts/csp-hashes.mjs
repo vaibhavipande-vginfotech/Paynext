@@ -8,8 +8,8 @@
 // The HTTP header policy in vercel.json holds everything a <meta> policy cannot (frame-ancestors, etc.)
 // and deliberately has no script-src, so the per-page hash list below is what governs scripts.
 import { createHash } from "node:crypto"
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
-import { join } from "node:path"
+import { copyFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs"
+import { join, relative, sep } from "node:path"
 
 const dir = (rel) => new URL(rel, import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")
 // out/ = the static export (any static host); .next/server/app/ = the copies Vercel's Next.js builder serves.
@@ -56,4 +56,24 @@ for (const file of ROOTS.flatMap(htmlFiles)) {
   pages++
   total += hashes.size
 }
+// Static hosting: the Next.js client requests page data as e.g. /platform/coconet/__next.platform.coconet.__PAGE__.txt,
+// but the export writes it as platform/coconet/__next.platform/coconet/__PAGE__.txt. Add the flat-named copy
+// so client-side navigation finds it on any static host (Vercel's Next.js builder did this mapping itself).
+let flat = 0
+const outDir = dir("../out/")
+if (existsSync(outDir)) {
+  const walk = (d) => readdirSync(d).forEach((name) => {
+    const p = join(d, name)
+    if (!statSync(p).isDirectory()) return
+    if (name.startsWith("__next.")) {
+      const files = (function all(x) { return readdirSync(x).flatMap((n) => statSync(join(x, n)).isDirectory() ? all(join(x, n)) : [join(x, n)]) })(p)
+      for (const f of files) {
+        const target = join(d, [name, ...relative(p, f).split(sep)].join("."))
+        if (!existsSync(target)) { copyFileSync(f, target); flat++ }
+      }
+    } else walk(p)
+  })
+  walk(outDir)
+}
+console.log(`Static export: added ${flat} flat-named page-data files`)
 console.log(`CSP: hashed ${total} inline scripts across ${pages} pages in ${ROOTS.length} folder(s)`)
