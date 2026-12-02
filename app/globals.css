@@ -18,7 +18,7 @@
   --card-foreground: #1a1033;
   --popover: #ffffff;
   --popover-foreground: #1a1033;
-  --primary: #6a1bea;               /* brand purple (same in both themes), white text 6.9:1 */
+  --primary: #7b2cbf;               /* brand purple (same in both themes), white text 6.9:1 */
   --primary-foreground: #ffffff;
   --secondary: #f1e8ff;
   --secondary-foreground: #1a1033;
@@ -30,29 +30,29 @@
   --destructive-foreground: #ffffff;
   --border: #ece4fb;
   --input: #ddd2f5;
-  --ring: #6a1bea;
+  --ring: #7b2cbf;
 
-  --brand: #6a1bea;                 /* violet text 6.4:1+ on every light surface */
+  --brand: #7b2cbf;                 /* violet text 6.4:1+ on every light surface */
   --brand-soft: #f1e8ff;
-  --platinum: #6a1bea;              /* eyebrow / small label */
+  --platinum: #7b2cbf;              /* eyebrow / small label */
   --nav-text: #1a1033;
   --growth: #1e7a34;                /* "yes" / check green, 5.4:1 */
   --surface-raised: #ffffff;
   --hairline: rgba(79, 0, 205, 0.06);
-  --grad-from: #6a1bea;
+  --grad-from: #7b2cbf;
   --grad-to: #8030fd;
   --glow-1: rgba(79, 0, 205, 0.14);
   --glow-2: rgba(128, 48, 253, 0.12);
-  --stripe: linear-gradient(90deg, #6a1bea, #8030fd);
-  --btn-bg: #6a1bea;
+  --stripe: linear-gradient(90deg, #7b2cbf, #8030fd);
+  --btn-bg: #7b2cbf;
   --btn-text: #ffffff;
   --btn-shadow: 0 8px 22px rgba(79, 0, 205, 0.28);
   --btn2-bg: #ffffff;
-  --btn2-text: #6a1bea;
+  --btn2-text: #7b2cbf;
   --btn2-border: 1.5px solid #ddd2f5;
   --icon-btn-bg: #ffffff;
   --page-bg: #ffffff;
-  --hero-bg: linear-gradient(120deg, #5a0fdc 0%, #6a1bea 50%, #8030fd 100%);
+  --hero-bg: linear-gradient(120deg, #5a0fdc 0%, #7b2cbf 50%, #8030fd 100%);
   /* illustration palette (switches with the theme) */
   --art-bg: #f1e8ff;
   --art-c1: #e3d5ff;
@@ -67,6 +67,9 @@
   --ill-blob: #f1f1f5;              /* home hero illustration: neutral greys */
   --ill-tile: #f6f6f9;
   --ill-bar: #dddce6;
+  /* Softer violet for the home hero (Dec 2026: brand purple felt too strong there). */
+  --hero-tone: #7b2cbf;
+  --ill-accent: #7b2cbf;
 
   --chart-1: #4f00cd;
   --chart-2: #8030fd;
@@ -93,7 +96,7 @@
   --card-foreground: #ffffff;
   --popover: #17161e;
   --popover-foreground: #ffffff;
-  --primary: #6a1bea;               /* white text 7.1:1 */
+  --primary: #7b2cbf;               /* white text 7.1:1 */
   --primary-foreground: #ffffff;
   --secondary: rgba(255, 255, 255, 0.08);
   --secondary-foreground: #ffffff;
@@ -108,7 +111,7 @@
   --ring: #b79bff;
 
   --brand: #b79bff;                 /* light violet text, 6.5:1+ */
-  --brand-soft: rgba(106, 27, 234, 0.18);
+  --brand-soft: rgba(123, 44, 191, 0.18);
   --platinum: #c4a8ff;
   --nav-text: rgba(255, 255, 255, 0.86);
   --growth: #6ee7a0;
@@ -118,8 +121,8 @@
   --grad-to: #e9e1ff;
   --glow-1: rgba(128, 48, 253, 0.3);
   --glow-2: rgba(79, 0, 205, 0.3);
-  --stripe: linear-gradient(90deg, #6a1bea, #8030fd);
-  --btn-bg: #6a1bea;
+  --stripe: linear-gradient(90deg, #7b2cbf, #8030fd);
+  --btn-bg: #7b2cbf;
   --btn-text: #ffffff;
   --btn-shadow: 0 8px 22px rgba(128, 48, 253, 0.3);
   --btn2-bg: rgba(255, 255, 255, 0.08);
@@ -127,7 +130,7 @@
   --btn2-border: 1px solid rgba(201, 191, 234, 0.28);
   --icon-btn-bg: rgba(255, 255, 255, 0.1);
   --page-bg: #0e0d13;
-  --hero-bg: linear-gradient(120deg, #5a0fdc 0%, #6a1bea 50%, #8030fd 100%); /* same purple as light */
+  --hero-bg: linear-gradient(120deg, #5a0fdc 0%, #7b2cbf 50%, #8030fd 100%); /* same purple as light */
   --art-bg: #1b1a23;
   --art-c1: #24222f;
   --art-c2: #211f2b;
@@ -141,6 +144,8 @@
   --ill-blob: #17161e;
   --ill-tile: #1f1e27;
   --ill-bar: #3a3848;
+  --hero-tone: #b8abdf;
+  --ill-accent: #7b2cbf;
 
   --chart-1: #8030fd;
   --chart-2: #b79bff;
@@ -150,7 +155,7 @@
 
   --sidebar: #17161e;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #6a1bea;
+  --sidebar-primary: #7b2cbf;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: rgba(255, 255, 255, 0.08);
   --sidebar-accent-foreground: #ffffff;
@@ -664,7 +669,7 @@ a:hover svg.lucide-arrow-up-right {
 /* Inner-page hero: soft lavender wash, dark text, one faint violet glow. */
 .hero-soft {
   background:
-    radial-gradient(ellipse 50% 60% at 85% 0%, rgba(106, 27, 234, 0.045), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 0%, rgba(123, 44, 191, 0.045), transparent 70%),
     linear-gradient(180deg, #f8f8fb 0%, #ffffff 100%);
   color: var(--foreground);
 }
@@ -762,4 +767,29 @@ a:hover svg.lucide-arrow-up-right {
 }
 .dark .hero-accent {
   color: #0e0d13;
+}
+
+/* Home hero entrance (Dec 2026): plays once on load, then the hero stays still. No loops. */
+@media (prefers-reduced-motion: no-preference) {
+  .hi-up { animation: hi-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+  .hi-pop { animation: hi-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); transform-box: fill-box; transform-origin: center; }
+  .hi-left { animation: hi-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+  .hi-right { animation: hi-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+  .hi-grow { animation: hi-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); transform-box: fill-box; transform-origin: 50% 100%; }
+  .hi-draw { stroke-dasharray: 1; animation: hi-draw 1.2s ease-out both; animation-delay: var(--d, 0ms); }
+  .hi-fade { animation: hi-fade 0.6s ease-out both; animation-delay: var(--d, 0ms); }
+}
+@keyframes hi-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes hi-pop { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes hi-left { from { opacity: 0; transform: translateX(-36px); } to { opacity: 1; transform: none; } }
+@keyframes hi-right { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+@keyframes hi-grow { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes hi-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hi-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Small hover touch: card and phone lift slightly when the pointer is over the illustration. */
+.hero-ill .hi-card-hover, .hero-ill .hi-phone-hover { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-ill:hover .hi-card-hover { transform: translate(-6px, -8px); }
+  .hero-ill:hover .hi-phone-hover { transform: translate(6px, -10px); }
 }

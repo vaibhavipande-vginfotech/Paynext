@@ -18,7 +18,7 @@ export function Art({ kind }) {
         <svg {...common}>
           {frame}
           <rect x="140" y="70" width="110" height="190" rx="18" style={{ fill: "var(--art-device)" }} />
-          <rect x="155" y="88" width="80" height="60" rx="8" fill="#6A1BEA" />
+          <rect x="155" y="88" width="80" height="60" rx="8" fill="#7B2CBF" />
           <circle cx="195" cy="118" r="17" fill="#42BE5C" />
           <path d="M187 118 l6 6 l11 -12" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={158 + c * 26} y={165 + r * 26} width="20" height="16" rx="4" style={{ fill: r === 2 && c === 1 ? "#8030FD" : r === 2 && c === 2 ? "#42BE5C" : "var(--art-key)" }} />))}
@@ -74,7 +74,7 @@ export function Art({ kind }) {
         <svg {...common}>
           {frame}
           <rect x="110" y="45" width="180" height="225" rx="16" style={{ fill: "var(--art-device)" }} />
-          <rect x="130" y="65" width="140" height="80" rx="8" fill="#6A1BEA" />
+          <rect x="130" y="65" width="140" height="80" rx="8" fill="#7B2CBF" />
           <rect x="146" y="82" width="70" height="8" rx="4" fill="#E3D5FF" />
           <rect x="146" y="98" width="100" height="8" rx="4" fill="#C9B3FF" />
           <rect x="146" y="114" width="54" height="16" rx="5" fill="#42BE5C" />
@@ -94,7 +94,7 @@ export function Art({ kind }) {
           <rect x="200" y="86" width="160" height="7" fill="#4F00CD" />
           <rect x="140" y="140" width="34" height="130" rx="8" style={{ fill: "var(--art-device)" }} />
           <rect x="250" y="140" width="34" height="130" rx="8" style={{ fill: "var(--art-device)" }} />
-          <rect x="128" y="120" width="58" height="34" rx="8" fill="#6A1BEA" />
+          <rect x="128" y="120" width="58" height="34" rx="8" fill="#7B2CBF" />
           <circle cx="157" cy="137" r="8" fill="#42BE5C" />
           <rect x="182" y="190" width="30" height="9" rx="4" fill="#8030FD" />
           <rect x="216" y="190" width="30" height="9" rx="4" fill="#8030FD" />
@@ -111,7 +111,7 @@ export function Art({ kind }) {
         <svg {...common}>
           {frame}
           <g transform="rotate(-10 200 150)">
-            <rect x="110" y="90" width="190" height="120" rx="16" fill="#6A1BEA" />
+            <rect x="110" y="90" width="190" height="120" rx="16" fill="#7B2CBF" />
             <rect x="130" y="72" width="190" height="120" rx="16" fill="#4F00CD" />
             <rect x="150" y="96" width="34" height="26" rx="5" fill="#E3D5FF" />
             <text x="150" y="160" fontSize="15" fontWeight="700" fill="#E3D5FF" letterSpacing="3">•••• 4821</text>
@@ -130,7 +130,7 @@ export function Art({ kind }) {
         <svg {...common}>
           {frame}
           <path d="M200 46 l86 30 v62 q0 70 -86 112 q-86 -42 -86 -112 v-62 z" fill="#4F00CD" />
-          <path d="M200 70 l64 22 v46 q0 52 -64 86 q-64 -34 -64 -86 v-46 z" fill="#6A1BEA" />
+          <path d="M200 70 l64 22 v46 q0 52 -64 86 q-64 -34 -64 -86 v-46 z" fill="#7B2CBF" />
           <path d="M172 146 l20 20 l38 -42" stroke="#fff" strokeWidth="12" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           {[["PCI-DSS", 40, 90], ["PCI-DSS", 300, 200]].map(([t, x, y], i) => (
             <g key={i}>
@@ -181,7 +181,7 @@ export function Art({ kind }) {
       return (
         <svg {...common}>
           {frame}
-          {[[120, 120, "#4F00CD"], [200, 100, "#6A1BEA"], [280, 120, "#8030FD"]].map(([x, y, c], i) => (
+          {[[120, 120, "#4F00CD"], [200, 100, "#7B2CBF"], [280, 120, "#8030FD"]].map(([x, y, c], i) => (
             <g key={i}>
               <circle cx={x} cy={y} r="26" fill={c} />
               <path d={`M${x - 44} ${y + 110} q0 -66 44 -66 q44 0 44 66 z`} fill={c} />

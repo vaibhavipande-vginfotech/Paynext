@@ -39,7 +39,7 @@ export default function PageHero({ eyebrow, title, highlight, lead, primary, sec
                 {primary && (
                   <Link
                     href={primary.href}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_10px_24px_-10px_rgba(106,27,234,0.5)] transition-transform hover:-translate-y-0.5"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_10px_24px_-10px_rgba(123, 44, 191,0.5)] transition-transform hover:-translate-y-0.5"
                   >
                     {primary.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>

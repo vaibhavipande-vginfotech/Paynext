@@ -33,7 +33,7 @@ export default function ThankYouPage() {
           <Reveal delay={0.24} className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
               href="/"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_10px_24px_-10px_rgba(106,27,234,0.5)] transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_10px_24px_-10px_rgba(123, 44, 191,0.5)] transition-transform hover:-translate-y-0.5"
             >
               PayNext <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
