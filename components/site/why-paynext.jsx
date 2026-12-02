@@ -1,5 +1,6 @@
 import { Container, Eyebrow, Reveal } from "@/components/site/primitives"
 import { legacy } from "@/lib/legacy-content"
+import WordReveal from "@/components/site/word-reveal"
 
 // Old website home page: hero tagline, "Why PayNext" and the four reasons — their first letters spell N-E-X-T.
 export default function WhyPayNext() {
@@ -9,9 +10,7 @@ export default function WhyPayNext() {
         <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal variant="left">
             <Eyebrow>Why PayNext</Eyebrow>
-            <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.8rem]">
-              Where speed matters <span className="text-brand-gradient">above everything else.</span>
-            </h2>
+            <WordReveal className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.8rem]" text="Where speed matters" highlight="above everything else." />
             <p className="mt-5 text-lg text-muted-foreground">{legacy.subline}</p>
           </Reveal>
           <Reveal variant="right" className="space-y-4 text-muted-foreground">

@@ -7,7 +7,8 @@ import SolutionsEnquiryForm from "@/components/site/solutions-enquiry-form"
 import { Art } from "@/components/site/art"
 import { pageMeta } from "@/lib/seo"
 import { legacy, otherSolutions } from "@/lib/legacy-content"
-import content from "@/lib/solutions-content.json"
+import content from "@/lib/solutions-content.json"
+import WipeReveal from "@/components/site/wipe-reveal"
 
 export const metadata = pageMeta("/solutions", {
   title: "Solutions | PayNext",
@@ -130,7 +131,7 @@ export default function SolutionsPage() {
             {coreSolutions.map((s, i) => (
               <div key={s.title} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
                 <Reveal variant={i % 2 ? "right" : "left"} className={`parallax mx-auto w-full max-w-lg ${i % 2 ? "lg:order-2" : ""}`}>
-                  <div className="parallax art-zoom"><Art kind={s.art} /></div>
+                  <div className="parallax art-zoom"><WipeReveal><Art kind={s.art} /></WipeReveal></div>
                 </Reveal>
                 <Reveal variant={i % 2 ? "left" : "right"} className="min-w-0">
                   <span className="font-mono text-xs uppercase tracking-wider text-brand">0{i + 1}</span>

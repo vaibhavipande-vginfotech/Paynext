@@ -1,226 +1,125 @@
-"use client"
-
-import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, ShieldCheck } from "lucide-react"
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion"
 import { Container } from "@/components/site/primitives"
-import { brand, stats, engines, statsExtra } from "@/lib/site-content"
+import { brand, stats } from "@/lib/site-content"
 
-const EASE = [0.22, 1, 0.36, 1]
-
-// PerseusPay tagline (Content Master Document), revealed word by word.
-const HEADLINE = ["One", "Switch.", "Every", "Channel.", "Total", "Control."]
-
+// Home hero (Dec 2026, client feedback): calm light surface, no animation, one static illustration.
 const uptime = stats.find((s) => s.label === "Platform Uptime")?.value
 const volume = stats.find((s) => s.label === "Transaction Volume Processed")?.value
-const engine = (id) => engines.find((e) => e.id === id)
 
-// Everything in the flow comes from the client documents: the channels from PerseusPay
-// ("Multi-channel acquiring (POS, IPG, NCMC, NETC, Micro ATM, UPI)"), the platforms and their roles,
-// and the networks ("Visa, Mastercard, RuPay, and NPCI ecosystems").
-const CHANNELS = ["POS", "IPG", "UPI", "NCMC", "NETC", "Micro ATM"]
-const NETWORKS = ["Visa", "Mastercard", "RuPay", "NPCI"]
-
-function Chip({ label, active }) {
+// Static illustration: payments dashboard with a card, a phone paying by QR and the networks the
+// platform connects to (labels from the client documents).
+function HeroIllustration() {
+  const ink = { fill: "var(--art-ink)" }
+  const card = { fill: "var(--art-card)", stroke: "var(--art-line)" }
   return (
-    <span
-      className={`rounded-full px-3 py-1.5 text-xs font-semibold transition-all duration-500 ${
-        active ? "bg-white text-[#6A1BEA] shadow-[0_0_0_4px_rgba(255,255,255,0.18)]" : "bg-white/10 text-white ring-1 ring-white/15"
-      }`}
-    >
-      {label}
-    </span>
-  )
-}
+    <svg viewBox="0 0 560 460" className="h-auto w-full" role="img" aria-label="PayNext payments dashboard with card and QR payments">
+      <circle cx="300" cy="225" r="205" style={{ fill: "var(--ill-blob)" }} />
 
-// Vertical connector with a glowing dot that travels down it on every step.
-function Connector({ step, delay, reduce }) {
-  return (
-    <div className="relative mx-auto h-7 w-px bg-white/25" aria-hidden="true">
-      {!reduce && (
-        <motion.span
-          key={step}
-          initial={{ top: "-10%", opacity: 0 }}
-          animate={{ top: "100%", opacity: [0, 1, 1, 0] }}
-          transition={{ duration: 0.55, delay, ease: "easeInOut" }}
-          className="absolute left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[#8CF0A4] shadow-[0_0_10px_2px_rgba(140,240,164,0.8)]"
-        />
-      )}
-    </div>
-  )
-}
 
-function Stage({ name, role, lit }) {
-  return (
-    <div
-      className={`rounded-2xl px-4 py-3 text-center ring-1 transition-colors duration-500 ${
-        lit ? "bg-white/[0.16] ring-white/40" : "bg-white/[0.07] ring-white/15"
-      }`}
-    >
-      <p className="text-sm font-bold text-white">{name}</p>
-      <p className="text-xs text-white/85">{role}</p>
-    </div>
-  )
-}
+      {/* Dashboard window */}
+      <g>
+        <rect x="70" y="60" width="400" height="280" rx="22" style={card} strokeWidth="2" />
+        {[0, 1, 2].map((i) => <circle key={i} cx={96 + i * 15} cy="84" r="4.5" style={{ fill: "var(--ill-bar)" }} />)}
+        <rect x="380" y="76" width="68" height="16" rx="8" fill="#E8FBEF" />
+        <circle cx="393" cy="84" r="4" fill="#42BE5C" />
+        <text x="402" y="88" fontSize="10" fontWeight="600" fill="#1E7A34">Live</text>
 
-// PayNext flow: a channel lights up, the signal runs through PerseusPay and Europa, and reaches a network.
-function PlatformFlow() {
-  const reduce = useReducedMotion()
-  const [step, setStep] = useState(0)
-  const [phase, setPhase] = useState(3)
+        <rect x="94" y="108" width="168" height="62" rx="12" style={{ fill: "var(--ill-tile)" }} />
+        <text x="110" y="132" fontSize="11" style={{ fill: "var(--art-sub)" }}>Platform Uptime</text>
+        <text x="110" y="156" fontSize="20" fontWeight="700" style={ink}>{uptime}</text>
+        <rect x="278" y="108" width="168" height="62" rx="12" style={{ fill: "var(--ill-tile)" }} />
+        <text x="294" y="132" fontSize="11" style={{ fill: "var(--art-sub)" }}>Processed</text>
+        <text x="294" y="156" fontSize="20" fontWeight="700" style={ink}>{volume}</text>
 
-  useEffect(() => {
-    if (reduce) return
-    const id = setInterval(() => setStep((s) => s + 1), 2400)
-    return () => clearInterval(id)
-  }, [reduce])
-
-  useEffect(() => {
-    if (reduce) return
-    setPhase(0)
-    const t = [1, 2, 3].map((p) => setTimeout(() => setPhase(p), p * 550))
-    return () => t.forEach(clearTimeout)
-  }, [step, reduce])
-
-  const ch = step % CHANNELS.length
-  const nw = step % NETWORKS.length
-  const perseus = engine("perseuspay")
-  const europa = engine("europa")
-  const vista = engine("vista")
-
-  return (
-    <div className="relative rounded-[1.75rem] bg-white/[0.08] p-5 shadow-[0_40px_100px_-30px_rgba(10,2,40,0.7)] ring-1 ring-white/20 backdrop-blur-md sm:p-6">
-      <p className="text-center text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-white/85">Multi-channel acquiring</p>
-      <div className="mt-3 flex flex-wrap justify-center gap-2">
-        {CHANNELS.map((c, i) => (
-          <Chip key={c} label={c} active={!reduce && i === ch} />
+        {[40, 58, 50, 76, 66, 94, 84, 108].map((h, i) => (
+          <rect key={i} x={100 + i * 30} y={312 - h} width="18" height={h} rx="5" style={{ fill: i === 7 ? "#6A1BEA" : "var(--ill-bar)" }} />
         ))}
-      </div>
-      <Connector step={step} delay={0} reduce={reduce} />
-      <Stage name={perseus.name} role={perseus.role} lit={!reduce && phase >= 1} />
-      <Connector step={step} delay={0.55} reduce={reduce} />
-      <Stage name={europa.name} role={europa.role} lit={!reduce && phase >= 2} />
-      <Connector step={step} delay={1.1} reduce={reduce} />
-      <div className="flex flex-wrap justify-center gap-2">
-        {NETWORKS.map((n, i) => (
-          <Chip key={n} label={n} active={!reduce && phase >= 3 && i === nw} />
-        ))}
-      </div>
-      <div className="mt-5 grid grid-cols-3 gap-2 border-t border-white/15 pt-4 text-center">
-        <div>
-          <p className="whitespace-nowrap text-base font-bold text-white">{uptime}</p>
-          <p className="text-[0.7rem] text-white/85">Platform Uptime</p>
-        </div>
-        <div>
-          <p className="whitespace-nowrap text-base font-bold text-white">{volume}</p>
-          <p className="text-[0.7rem] text-white/85">Processed</p>
-        </div>
-        <div>
-          <p className="text-base font-bold text-white">{vista.name}</p>
-          <p className="text-[0.7rem] text-white/85">Acquiring Management</p>
-        </div>
-      </div>
-    </div>
+        <path d="M109 262 L139 248 L169 254 L199 230 L229 238 L259 206 L289 214 L319 190" stroke="#42BE5C" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="319" cy="190" r="5" fill="#42BE5C" />
+        <circle cx="372" cy="250" r="27" fill="none" style={{ stroke: "var(--ill-bar)" }} strokeWidth="11" />
+        <path d="M372 223 a27 27 0 1 1 -25 37" fill="none" stroke="#6A1BEA" strokeWidth="11" />
+      </g>
+
+      {/* Card */}
+      <g transform="rotate(-9 130 370)">
+        <rect x="30" y="318" width="200" height="124" rx="16" fill="#1F1145" />
+        <rect x="30" y="318" width="200" height="124" rx="16" fill="url(#heroCard)" />
+        <rect x="50" y="344" width="36" height="27" rx="5" fill="#D9D6E3" />
+        <text x="50" y="410" fontSize="15" fontWeight="700" fill="#D9D6E3" letterSpacing="3">•••• 4821</text>
+        <path d="M200 350 q8 10 0 20 M210 344 q14 16 0 32" stroke="#D9D6E3" strokeWidth="3" fill="none" strokeLinecap="round" />
+      </g>
+
+      {/* Phone paying by QR */}
+      <g>
+        <rect x="420" y="190" width="118" height="232" rx="22" style={{ fill: "var(--art-device)" }} />
+        <rect x="431" y="210" width="96" height="190" rx="12" fill="#FFFFFF" />
+        <g transform="translate(446 232)">
+          {Array.from({ length: 36 }, (_, i) => {
+            const r = Math.floor(i / 6)
+            const c = i % 6
+            const corner = (r < 2 && c < 2) || (r < 2 && c > 3) || (r > 3 && c < 2)
+            return corner || (r * 3 + c * 5) % 4 === 0 ? (
+              <rect key={i} x={c * 11} y={r * 11} width="10" height="10" rx="2" fill="#1A1033" />
+            ) : null
+          })}
+        </g>
+        <rect x="446" y="314" width="66" height="24" rx="12" fill="#42BE5C" />
+        <path d="M468 326 l5 5 l10 -10" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="479" y="366" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1A1033">UPI</text>
+      </g>
+
+      {/* Networks */}
+      {["Visa", "Mastercard", "RuPay", "NPCI"].map((n, i) => (
+        <g key={n}>
+          <rect x={92 + i * 84} y="18" width={76} height="28" rx="14" style={card} />
+          <text x={130 + i * 84} y="36" textAnchor="middle" fontSize="11" fontWeight="600" style={ink}>{n}</text>
+        </g>
+      ))}
+
+      <defs>
+        <linearGradient id="heroCard" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#1F1145" />
+          <stop offset="1" stopColor="#3B1C80" />
+        </linearGradient>
+      </defs>
+    </svg>
   )
 }
 
 export default function HomeHero() {
-  const reduce = useReducedMotion()
-  const ref = useRef(null)
-
-  // Scroll-linked depth: as the page scrolls, the text drifts up and fades a little,
-  // while the platform card rises faster and settles back slightly.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
-  const textY = useTransform(scrollYProgress, [0, 1], [0, -70])
-  const textOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.25])
-  const cardY = useTransform(scrollYProgress, [0, 1], [0, -140])
-  const cardScale = useTransform(scrollYProgress, [0, 1], [1, 0.92])
-
   return (
-    <section ref={ref} className="pt-[63px]">
-      <div
-        className="hero-violet hero-aurora relative isolate overflow-hidden rounded-b-[2.5rem] pb-32 pt-14 sm:pb-36 sm:pt-20"
-      >
+    <section className="pt-[63px]">
+      <div className="hero-soft relative isolate overflow-hidden rounded-b-[2.5rem] border-b border-border pb-20 pt-12 sm:pb-24 sm:pt-16">
         <div aria-hidden="true" className="hero-grid pointer-events-none absolute inset-0 -z-10" />
-        <Container className="relative grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
-          <motion.div style={reduce ? undefined : { y: textY, opacity: textOpacity }}>
-            <motion.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: EASE }}
-              className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-medium text-white ring-1 ring-white/20"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" /> Certified TSP · Visa · Mastercard · RuPay · NPCI
-            </motion.p>
+        <Container className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-foreground ring-1 ring-border">
+              <ShieldCheck className="h-3.5 w-3.5 text-brand" aria-hidden="true" /> Certified TSP · Visa · Mastercard · RuPay · NPCI
+            </p>
             {/* PerseusPay tagline — Content Master Document */}
-            <h1 className="mt-6 text-[2.6rem] leading-[1.05] text-white sm:text-5xl lg:text-[4.1rem]">
-              {HEADLINE.map((w, i) => (
-                <motion.span
-                  key={w}
-                  initial={reduce ? false : { opacity: 0, y: "0.45em", filter: "blur(8px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ duration: 0.7, delay: 0.15 + i * 0.09, ease: EASE }}
-                  className={`mr-[0.25em] inline-block ${i >= 4 ? "hero-accent" : ""}`}
-                >
-                  {w}
-                </motion.span>
-              ))}
+            <h1 className="mt-6 text-[2.6rem] leading-[1.05] text-foreground sm:text-5xl lg:text-[4rem]">
+              One Switch. Every Channel. <span className="text-brand">Total Control.</span>
             </h1>
-            <motion.p
-              initial={reduce ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.75, ease: EASE }}
-              className="mt-6 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg"
-            >
-              {brand.positioning}
-            </motion.p>
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.9, ease: EASE }}
-              className="mt-9 flex flex-wrap gap-3"
-            >
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">{brand.positioning}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#6A1BEA] shadow-[0_10px_30px_rgba(18,8,46,0.25)] transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-[0_10px_24px_-10px_rgba(106,27,234,0.5)] transition-transform hover:-translate-y-0.5"
               >
                 Schedule a consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/products"
-                className="inline-flex min-h-12 items-center rounded-full border border-white/60 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex min-h-12 items-center rounded-full border border-border bg-card px-6 text-sm font-semibold text-foreground transition-colors hover:border-brand hover:text-brand"
               >
                 Core Platforms Overview
               </Link>
-            </motion.div>
-          </motion.div>
-
-          <motion.div style={reduce ? undefined : { y: cardY, scale: cardScale }}>
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 40, scale: 0.94 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 1, delay: 0.35, ease: EASE }}
-            className="relative mx-auto w-full max-w-md"
-          >
-            <PlatformFlow />
-            {/* Floating badges */}
-            {[
-              { t: statsExtra[1], c: "-right-4 -top-5 sm:-right-10", d: 1.2 },
-              { t: statsExtra[0], c: "-bottom-5 left-6", d: 2.1 },
-            ].map((b) => (
-              <motion.span
-                key={b.t}
-                aria-hidden="true"
-                animate={reduce ? undefined : { y: [0, -8, 0] }}
-                transition={{ duration: 4, delay: b.d, repeat: Infinity, ease: "easeInOut" }}
-                className={`absolute hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-[#1A1033] shadow-[0_14px_30px_-10px_rgba(10,2,40,0.6)] sm:flex ${b.c}`}
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-[#42BE5C]" /> {b.t}
-              </motion.span>
-            ))}
-          </motion.div>
-          </motion.div>
+            </div>
+          </div>
+          <div className="mx-auto w-full max-w-xl">
+            <HeroIllustration />
+          </div>
         </Container>
       </div>
     </section>

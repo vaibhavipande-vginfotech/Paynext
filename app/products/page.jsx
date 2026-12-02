@@ -6,6 +6,8 @@ import CtaBand from "@/components/site/cta-band"
 import { Art, NetworkDiagram } from "@/components/site/art"
 import { brand, engines, solutionsNav } from "@/lib/site-content"
 import { pageMeta } from "@/lib/seo"
+import WordReveal from "@/components/site/word-reveal"
+import WipeReveal from "@/components/site/wipe-reveal"
 
 export const metadata = pageMeta("/products", {
   title: "Core Platforms — PerseusPay, VISTA, Europa | PayNext",
@@ -36,7 +38,7 @@ export default function ProductsPage() {
               <Reveal className="grid items-center gap-10 rounded-[2rem] bg-muted p-7 sm:p-12 lg:grid-cols-2">
                 <div className={`min-w-0 ${idx % 2 ? "lg:order-2" : ""}`}>
                   <p className="font-mono text-xs uppercase tracking-wider text-brand">{e.role}</p>
-                  <h2 className="mt-3 text-3xl leading-tight text-foreground sm:text-[2.6rem]">{e.name}</h2>
+                  <WordReveal className="mt-3 text-3xl leading-tight text-foreground sm:text-[2.6rem]" text={e.name} />
                   <p className="mt-4 text-lg font-medium italic text-brand">{e.tagline}</p>
                   <Link
                     href={homes[e.id]}
@@ -46,13 +48,15 @@ export default function ProductsPage() {
                   </Link>
                 </div>
                 <div className="parallax art-zoom mx-auto w-full max-w-lg overflow-hidden rounded-[1.5rem]">
-                  {e.id === "europa" ? (
-                    <div className="bg-[var(--art-bg)] p-4">
-                      <NetworkDiagram />
-                    </div>
-                  ) : (
-                    <Art kind={e.id === "vista" ? "dashboard" : "card"} />
-                  )}
+                  <WipeReveal>
+                    {e.id === "europa" ? (
+                      <div className="bg-[var(--art-bg)] p-4">
+                        <NetworkDiagram />
+                      </div>
+                    ) : (
+                      <Art kind={e.id === "vista" ? "dashboard" : "card"} />
+                    )}
+                  </WipeReveal>
                 </div>
               </Reveal>
               <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

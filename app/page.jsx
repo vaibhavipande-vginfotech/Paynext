@@ -20,7 +20,8 @@ import {
   differentiation,
   audiences,
 } from "@/lib/site-content"
-import { pageMeta } from "@/lib/seo"
+import { pageMeta } from "@/lib/seo"
+import WordReveal from "@/components/site/word-reveal"
 
 export const metadata = pageMeta("/", {
   title: { absolute: "PayNext — Certified Technology Service Provider (TSP)" },
@@ -77,7 +78,7 @@ export default function HomePage() {
         <Container>
           <Reveal className="max-w-3xl">
             <Eyebrow>Core Platforms Overview</Eyebrow>
-            <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.6rem]">PerseusPay · VISTA · Europa</h2>
+            <WordReveal className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.6rem]" text="PerseusPay · VISTA · Europa" />
             <p className="mt-4 text-lg text-muted-foreground">{brand.statement}</p>
           </Reveal>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
@@ -117,7 +118,7 @@ export default function HomePage() {
         <Container>
           <Reveal className="mx-auto mb-10 max-w-3xl text-center">
             <Eyebrow>Products &amp; Solutions</Eyebrow>
-            <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.6rem]">One Switch. Every Channel.</h2>
+            <WordReveal className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.6rem]" text="One Switch. Every Channel." />
             <p className="mt-4 text-lg text-muted-foreground">Multi-channel acquiring (POS, IPG, NCMC, NETC, Micro ATM, UPI)</p>
           </Reveal>
           <Reveal>
@@ -241,7 +242,7 @@ export default function HomePage() {
               <Eyebrow>
                 {platform.name} · {platform.kicker}
               </Eyebrow>
-              <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.6rem]">Who we serve</h2>
+              <WordReveal className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.6rem]" text="Who we serve" />
             </div>
             <Link href="/who-we-serve" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline">
               Who we serve <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -5,7 +5,8 @@ import PageHero from "@/components/site/page-hero"
 import PlatformStack from "@/components/site/platform-stack"
 import CtaBand from "@/components/site/cta-band"
 import { platform, pillars, layers, principles, engines, pillarEngines, audiences, PLACEHOLDER } from "@/lib/site-content"
-import { pageMeta } from "@/lib/seo"
+import { pageMeta } from "@/lib/seo"
+import WordReveal from "@/components/site/word-reveal"
 
 export const metadata = pageMeta("/platform", {
   title: { absolute: "PayNext+ — The international payments operating platform" },
@@ -58,7 +59,7 @@ export default function PlatformPage() {
                     <IconTile icon={p.icon} />
                     <span className="text-sm text-platinum">0{i + 1}</span>
                   </div>
-                  <h2 className="mt-6 text-3xl font-semibold uppercase tracking-wide text-foreground sm:text-4xl">{p.name}</h2>
+                  <WordReveal className="mt-6 text-3xl font-semibold uppercase tracking-wide text-foreground sm:text-4xl" text={p.name} />
                   <ul className="mt-5 space-y-2">
                     {p.lines.map((l) => (
                       <li key={l} className="text-lg text-foreground/90">{l}</li>

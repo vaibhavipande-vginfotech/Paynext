@@ -7,6 +7,7 @@ import CtaBand from '@/components/site/cta-band'
 import { about, brand, stats, statsExtra, clients, compliance } from '@/lib/site-content'
 import { pageMeta } from '@/lib/seo'
 import { legacy } from '@/lib/legacy-content'
+import WordReveal from "@/components/site/word-reveal"
 
 export const metadata = pageMeta("/about", {
   title: 'About Us | PayNext',
@@ -128,9 +129,7 @@ export default function AboutPage() {
         <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
           <Reveal variant="left">
             <Eyebrow>About PayNext</Eyebrow>
-            <h2 className="mt-4 text-4xl leading-tight text-foreground sm:text-5xl">
-              Speed is in our <span className="text-brand-gradient">DNA</span>
-            </h2>
+            <WordReveal className="mt-4 text-4xl leading-tight text-foreground sm:text-5xl" text="Speed is in our" highlight="DNA" />
             <div className="mt-8 space-y-4">
               {legacy.dna.questions.map((q) => (
                 <p key={q} className="border-l-[3px] border-[#8030FD] pl-5 text-lg font-medium italic text-brand sm:text-xl">{q}</p>
@@ -181,7 +180,7 @@ export default function AboutPage() {
         <Container>
           <Reveal>
             <Eyebrow>Milestones</Eyebrow>
-            <h2 className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.6rem]">Our journey</h2>
+            <WordReveal className="mt-4 text-3xl leading-tight text-foreground sm:text-[2.6rem]" text="Our journey" />
           </Reveal>
           {/* Design 1 "Our journey" grid */}
           <ol className="mt-12 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">

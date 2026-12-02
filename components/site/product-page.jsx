@@ -5,7 +5,8 @@ import { Container, Reveal, IconTile, SectionHeader } from "@/components/site/pr
 import PageHero from "@/components/site/page-hero"
 import CtaBand from "@/components/site/cta-band"
 import { Art } from "@/components/site/art"
-import ServiceJsonLd from "@/components/site/service-json-ld"
+import ServiceJsonLd from "@/components/site/service-json-ld"
+import WipeReveal from "@/components/site/wipe-reveal"
 
 // Shared layout for the individual product pages (POS / MPOS, E-Commerce Gateway, Bharat QR & UPI).
 // All wording is passed in from the page files.
@@ -27,7 +28,7 @@ export default function ProductPage({ hero, overview, services, related, art, pa
       <section className="py-24">
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal variant="left" className="parallax mx-auto w-full max-w-lg lg:order-2">
-            <div className="parallax art-zoom"><Art kind="dashboard" /></div>
+            <div className="parallax art-zoom"><WipeReveal><Art kind="dashboard" /></WipeReveal></div>
           </Reveal>
           <Reveal variant="right" className="min-w-0">
             <IconTile icon={overview.icon} />

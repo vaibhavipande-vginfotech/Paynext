@@ -11,7 +11,7 @@ export function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="top-stripe absolute inset-x-0 bottom-0 h-[2px] origin-left"
+      className="top-stripe absolute inset-x-0 bottom-0 h-[3px] origin-left rounded-r-full"
       style={{ scaleX }}
     />
   )

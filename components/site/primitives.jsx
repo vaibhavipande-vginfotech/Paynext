@@ -1,4 +1,5 @@
 import Reveal from "@/components/site/reveal"
+import WordReveal from "@/components/site/word-reveal"
 
 export { Reveal }
 
@@ -20,10 +21,18 @@ export function SectionHeader({ eyebrow, title, highlight, lead, align = "center
           <Eyebrow>{eyebrow}</Eyebrow>
         </Reveal>
       )}
-      <Reveal as="h2" delay={0.06} className="text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
-        {title}
-        {highlight && <> <span className="text-brand-gradient">{highlight}</span></>}
-      </Reveal>
+      {typeof title === "string" && (highlight === undefined || typeof highlight === "string") ? (
+        <WordReveal
+          text={title}
+          highlight={highlight}
+          className="text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]"
+        />
+      ) : (
+        <Reveal as="h2" delay={0.06} className="text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-[2.75rem]">
+          {title}
+          {highlight && <> <span className="text-brand-gradient">{highlight}</span></>}
+        </Reveal>
+      )}
       {lead && (
         <Reveal as="p" delay={0.14} className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
           {lead}

@@ -63,6 +63,10 @@
   --art-accent: #4f00cd;
   --art-device: #1a1033;
   --art-key: #3a2d63;
+  --art-sub: #574f70;
+  --ill-blob: #f1f1f5;              /* home hero illustration: neutral greys */
+  --ill-tile: #f6f6f9;
+  --ill-bar: #dddce6;
 
   --chart-1: #4f00cd;
   --chart-2: #8030fd;
@@ -133,6 +137,10 @@
   --art-accent: #c4a8ff;
   --art-device: #2c2a3a;
   --art-key: #4a4660;
+  --art-sub: #b9b4c9;
+  --ill-blob: #17161e;
+  --ill-tile: #1f1e27;
+  --ill-bar: #3a3848;
 
   --chart-1: #8030fd;
   --chart-2: #b79bff;
@@ -621,23 +629,59 @@ a:hover svg.lucide-arrow-up-right {
 @keyframes pn-aurora-b {
   to { translate: 160px -70px; scale: 1.2; }
 }
+/* Slim scrollbar (Chrome / Edge / Safari: 6px; Firefox: "thin"). */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c9c6d6;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #3a3848;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #c9c6d6 transparent;
+  }
+  html.dark {
+    scrollbar-color: #3a3848 transparent;
+  }
+}
+
 /* Calmer surfaces (Nov 2026): violet stays an accent instead of filling whole panels. */
 /* Inner-page hero: soft lavender wash, dark text, one faint violet glow. */
 .hero-soft {
   background:
-    radial-gradient(ellipse 55% 70% at 85% 0%, rgba(106, 27, 234, 0.12), transparent 70%),
-    linear-gradient(180deg, #f5f0ff 0%, #fbf9ff 100%);
+    radial-gradient(ellipse 50% 60% at 85% 0%, rgba(106, 27, 234, 0.045), transparent 70%),
+    linear-gradient(180deg, #f8f8fb 0%, #ffffff 100%);
   color: var(--foreground);
 }
 .dark .hero-soft {
   background:
-    radial-gradient(ellipse 55% 70% at 85% 0%, rgba(128, 48, 253, 0.2), transparent 70%),
-    linear-gradient(180deg, #17132a 0%, #111018 100%);
+    radial-gradient(ellipse 50% 60% at 85% 0%, rgba(128, 48, 253, 0.07), transparent 70%),
+    linear-gradient(180deg, #131219 0%, #0e0d13 100%);
 }
 .hero-soft .hero-grid {
   background-image:
-    linear-gradient(color-mix(in srgb, var(--brand) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--brand) 8%, transparent) 1px, transparent 1px);
+    linear-gradient(rgba(26, 16, 51, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 16, 51, 0.04) 1px, transparent 1px);
+}
+.dark .hero-soft .hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
 }
 /* Closing / feature panels: deep plum instead of bright violet, white text 15:1. */
 .panel-deep {

@@ -1,7 +1,8 @@
 import Link from "next/link"
 import { ArrowRight, Mail, Phone, Clock, MapPin } from "lucide-react"
 import { Container, Reveal } from "@/components/site/primitives"
-import { contact } from "@/lib/site-content"
+import { contact } from "@/lib/site-content"
+import WordReveal from "@/components/site/word-reveal"
 
 // Closing call to action (Design 2 "Bold" violet panel). Wording from the master document's "Contact Us" section.
 export default function CtaBand() {
@@ -15,7 +16,7 @@ export default function CtaBand() {
           <div className="relative grid items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/85">{contact.technical}</p>
-              <h2 className="mt-4 text-3xl leading-tight sm:text-4xl">Schedule a Technical Consultation</h2>
+              <WordReveal className="mt-4 text-3xl leading-tight sm:text-4xl" text="Schedule a Technical Consultation" />
               <p className="mt-4 max-w-xl text-white/90">{contact.technicalLine}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
