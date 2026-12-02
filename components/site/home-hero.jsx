@@ -61,7 +61,7 @@ function HeroIllustration() {
       <g className="hi-left" style={d(500)}>
         <g className="hi-card-hover">
           <g transform="rotate(-9 130 370)">
-            <rect x="30" y="318" width="200" height="124" rx="16" fill="#25213A" />
+            <rect x="30" y="318" width="200" height="124" rx="16" fill="#240046" />
             <rect x="30" y="318" width="200" height="124" rx="16" fill="url(#heroCard)" />
             <rect x="50" y="344" width="36" height="27" rx="5" fill="#D9D6E3" />
             <text x="50" y="410" fontSize="15" fontWeight="700" fill="#D9D6E3" letterSpacing="3">•••• 4821</text>
@@ -103,8 +103,8 @@ function HeroIllustration() {
 
       <defs>
         <linearGradient id="heroCard" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#25213A" />
-          <stop offset="1" stopColor="#3D365C" />
+          <stop offset="0" stopColor="#240046" />
+          <stop offset="1" stopColor="#3C096C" />
         </linearGradient>
       </defs>
     </svg>

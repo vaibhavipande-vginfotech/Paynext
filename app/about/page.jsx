@@ -132,11 +132,11 @@ export default function AboutPage() {
             <WordReveal className="mt-4 text-4xl leading-tight text-foreground sm:text-5xl" text="Speed is in our" highlight="DNA" />
             <div className="mt-8 space-y-4">
               {legacy.dna.questions.map((q) => (
-                <p key={q} className="border-l-[3px] border-[#8030FD] pl-5 text-lg font-medium italic text-brand sm:text-xl">{q}</p>
+                <p key={q} className="border-l-[3px] border-[#9D4EDD] pl-5 text-lg font-medium italic text-brand sm:text-xl">{q}</p>
               ))}
             </div>
           </Reveal>
-          <Reveal variant="right" className="rounded-3xl border border-border bg-card p-8 text-lg leading-relaxed text-muted-foreground shadow-[0_24px_60px_-32px_rgba(79,0,205,0.35)] sm:p-10">
+          <Reveal variant="right" className="rounded-3xl border border-border bg-card p-8 text-lg leading-relaxed text-muted-foreground shadow-[0_24px_60px_-32px_rgba(60, 9, 108,0.35)] sm:p-10">
             {legacy.dna.text}
           </Reveal>
         </Container>
@@ -185,7 +185,7 @@ export default function AboutPage() {
           {/* Design 1 "Our journey" grid */}
           <ol className="mt-12 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {milestones.map((m, i) => (
-              <Reveal as="li" key={m.year} delay={(i % 4) * 0.05} className="border-t-[3px] border-t-[#8030FD] pt-4">
+              <Reveal as="li" key={m.year} delay={(i % 4) * 0.05} className="border-t-[3px] border-t-[#9D4EDD] pt-4">
                 <p className="text-xl font-bold text-brand">{m.year}</p>
                 <h3 className="mt-1 font-semibold text-foreground">{m.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{m.description}</p>

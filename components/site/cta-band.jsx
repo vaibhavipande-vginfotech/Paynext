@@ -21,7 +21,7 @@ export default function CtaBand() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#7B2CBF] shadow-[0_8px_24px_rgba(18,8,46,0.25)] transition-transform hover:-translate-y-0.5"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#5A189A] shadow-[0_8px_24px_rgba(16, 0, 43,0.25)] transition-transform hover:-translate-y-0.5"
                 >
                   Schedule a consultation <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>

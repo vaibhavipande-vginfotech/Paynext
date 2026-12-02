@@ -100,7 +100,7 @@ export function CircleReveal({ children, className = "" }) {
   const clip = useTransform(radius, (r) => `circle(${r} at 50% 45%)`)
   return (
     <section ref={ref} className={`relative ${className}`}>
-      <motion.div style={{ clipPath: clip }} className="relative overflow-hidden bg-[linear-gradient(160deg,#12082E,#1A0F33_60%,#2A0A6B)] text-white">
+      <motion.div style={{ clipPath: clip }} className="relative overflow-hidden bg-[linear-gradient(160deg,#10002B,#1A0F33_60%,#3C096C)] text-white">
         <Rings />
         <div className="relative">{children}</div>
       </motion.div>

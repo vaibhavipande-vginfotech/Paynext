@@ -38,7 +38,7 @@ export default function WhyPayNext() {
               >
                 {r.letter}
               </span>
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#7B2CBF,#8030FD)] text-xl font-bold text-white shadow-[0_10px_24px_-10px_rgba(79,0,205,0.7)]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#5A189A,#9D4EDD)] text-xl font-bold text-white shadow-[0_10px_24px_-10px_rgba(60, 9, 108,0.7)]">
                 {r.letter}
               </span>
               <h3 className="relative mt-6 text-lg font-bold text-foreground">{r.title}</h3>

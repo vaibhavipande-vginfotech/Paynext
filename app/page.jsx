@@ -47,7 +47,7 @@ export default function HomePage() {
       {/* STATS — Classic card overlapping the hero */}
       <section className="relative z-10 -mt-16" aria-label="Trust and scale metrics">
         <Container>
-          <Reveal className="rounded-3xl border border-border bg-card p-2 shadow-[0_24px_60px_-28px_rgba(79,0,205,0.35)]">
+          <Reveal className="rounded-3xl border border-border bg-card p-2 shadow-[0_24px_60px_-28px_rgba(60, 9, 108,0.35)]">
             <Eyebrow className="px-5 pt-4 sm:px-7">Trust &amp; Scale Metrics</Eyebrow>
             <dl className="grid grid-cols-2 lg:grid-cols-4">
               {stats.map((s, i) => (
@@ -86,10 +86,10 @@ export default function HomePage() {
               <Reveal
                 key={e.id}
                 delay={i * 0.08}
-                className="hover-card relative overflow-hidden flex flex-col rounded-3xl border border-border bg-card p-7 shadow-[0_10px_30px_-20px_rgba(79,0,205,0.25)] before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-[linear-gradient(90deg,#7B2CBF,#8030FD,#42BE5C)]"
+                className="hover-card relative overflow-hidden flex flex-col rounded-3xl border border-border bg-card p-7 shadow-[0_10px_30px_-20px_rgba(60, 9, 108,0.25)] before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-[linear-gradient(90deg,#5A189A,#9D4EDD,#42BE5C)]"
               >
                 <div className="flex items-start justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#7B2CBF,#8030FD)] text-lg font-bold text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[linear-gradient(135deg,#5A189A,#9D4EDD)] text-lg font-bold text-white">
                     {e.name[0]}
                   </span>
                 </div>
@@ -140,7 +140,7 @@ export default function HomePage() {
             <p className="mt-5 text-lg text-muted-foreground">{differentiation.intro}</p>
           </Reveal>
           <Reveal variant="right" className="overflow-hidden rounded-3xl border border-border bg-card">
-            <div className="flex items-center justify-between bg-[linear-gradient(120deg,#7B2CBF,#8030FD)] px-6 py-4 text-sm font-semibold text-white">
+            <div className="flex items-center justify-between bg-[linear-gradient(120deg,#5A189A,#9D4EDD)] px-6 py-4 text-sm font-semibold text-white">
               <span>Capability</span>
               <span>PayNext</span>
             </div>
@@ -175,7 +175,7 @@ export default function HomePage() {
                 {pillars.map((p, i) => (
                   <li key={p.id}>
                     <Link href={`/platform#${p.id}`} className="block h-full rounded-2xl bg-white p-5 text-[#1A1033] transition-transform hover:-translate-y-1">
-                      <span className="font-mono text-xs text-[#7B2CBF]">0{i + 1}</span>
+                      <span className="font-mono text-xs text-[#5A189A]">0{i + 1}</span>
                       <p className="mt-2 text-lg font-bold">{p.name}</p>
                       <ul className="mt-2 space-y-1 text-xs leading-snug text-[#574F70]">
                         {p.lines.map((l) => (
@@ -209,7 +209,7 @@ export default function HomePage() {
               <ol className="mt-10 flex flex-col gap-3 text-sm sm:flex-row sm:items-center">
                 {platform.ambition.map((step, i) => (
                   <li key={step} className="flex items-center gap-3">
-                    <span className={`rounded-full px-4 py-2 font-semibold ${i === 2 ? "bg-white text-[#7B2CBF]" : "border border-white/50 text-white"}`}>{step}</span>
+                    <span className={`rounded-full px-4 py-2 font-semibold ${i === 2 ? "bg-white text-[#5A189A]" : "border border-white/50 text-white"}`}>{step}</span>
                     {i < 2 && <ArrowRight className="hidden h-4 w-4 text-white/80 sm:block" aria-hidden="true" />}
                   </li>
                 ))}
@@ -218,7 +218,7 @@ export default function HomePage() {
               <div className="mt-10 flex flex-wrap gap-3">
                 <Link
                   href="/platform"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#7B2CBF] transition-transform hover:-translate-y-0.5"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#5A189A] transition-transform hover:-translate-y-0.5"
                 >
                   Explore {platform.name} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -250,7 +250,7 @@ export default function HomePage() {
           </Reveal>
           <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {audiences.map((a, i) => (
-              <Reveal as="li" key={a.id} delay={i * 0.05} className="hover-card rounded-2xl border-t-[3px] border-t-[#8030FD] bg-muted p-5">
+              <Reveal as="li" key={a.id} delay={i * 0.05} className="hover-card rounded-2xl border-t-[3px] border-t-[#9D4EDD] bg-muted p-5">
                 <a.icon className="h-6 w-6 text-brand" strokeWidth={1.75} aria-hidden="true" />
                 <p className="mt-4 font-bold text-foreground">{a.name}</p>
               </Reveal>

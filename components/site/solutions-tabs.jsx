@@ -100,7 +100,7 @@ export default function SolutionsTabs() {
               <motion.span
                 layoutId="solutions-tab-pill"
                 aria-hidden="true"
-                className="absolute inset-0 -z-0 rounded-full bg-primary shadow-[0_6px_16px_-6px_rgba(79,0,205,0.6)]"
+                className="absolute inset-0 -z-0 rounded-full bg-primary shadow-[0_6px_16px_-6px_rgba(60, 9, 108,0.6)]"
                 transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 420, damping: 34 }}
               />
             )}

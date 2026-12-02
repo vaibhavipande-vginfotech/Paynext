@@ -37,7 +37,7 @@ export default function WhoWeServePage() {
         <Container>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {audiences.map((a, i) => (
-              <Reveal key={a.id} delay={i * 0.06} className="hover-card rounded-2xl border-t-[3px] border-t-[#8030FD] bg-muted p-7 text-center">
+              <Reveal key={a.id} delay={i * 0.06} className="hover-card rounded-2xl border-t-[3px] border-t-[#9D4EDD] bg-muted p-7 text-center">
                 <IconTile icon={a.icon} className="mx-auto" />
                 <h2 className="mt-5 text-lg font-semibold uppercase tracking-wider text-foreground">{a.name}</h2>
               </Reveal>
