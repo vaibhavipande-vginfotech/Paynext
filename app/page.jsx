@@ -34,7 +34,7 @@ export const metadata = pageMeta("/", {
 function GreenCheck() {
   return (
     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-growth">
-      <Check className="h-3 w-3 text-white dark:text-[#0E0D13]" strokeWidth={3} aria-hidden="true" />
+      <Check className="h-3 w-3 text-white dark:text-[#10002B]" strokeWidth={3} aria-hidden="true" />
     </span>
   )
 }
@@ -174,7 +174,7 @@ export default function HomePage() {
               <ol className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {pillars.map((p, i) => (
                   <li key={p.id}>
-                    <Link href={`/platform#${p.id}`} className="block h-full rounded-2xl bg-white p-5 text-[#1A1033] transition-transform hover:-translate-y-1">
+                    <Link href={`/platform#${p.id}`} className="block h-full rounded-2xl bg-white p-5 text-[#10002B] transition-transform hover:-translate-y-1">
                       <span className="font-mono text-xs text-[#5A189A]">0{i + 1}</span>
                       <p className="mt-2 text-lg font-bold">{p.name}</p>
                       <ul className="mt-2 space-y-1 text-xs leading-snug text-[#574F70]">

@@ -81,7 +81,7 @@ function HeroIllustration() {
               const c = i % 6
               const corner = (r < 2 && c < 2) || (r < 2 && c > 3) || (r > 3 && c < 2)
               return corner || (r * 3 + c * 5) % 4 === 0 ? (
-                <rect key={i} x={c * 11} y={r * 11} width="10" height="10" rx="2" fill="#1A1033" />
+                <rect key={i} x={c * 11} y={r * 11} width="10" height="10" rx="2" fill="#10002B" />
               ) : null
             })}
           </g>
@@ -89,7 +89,7 @@ function HeroIllustration() {
             <rect x="446" y="314" width="66" height="24" rx="12" fill="#42BE5C" />
             <path d="M468 326 l5 5 l10 -10" stroke="#fff" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           </g>
-          <text x="479" y="366" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1A1033">UPI</text>
+          <text x="479" y="366" textAnchor="middle" fontSize="13" fontWeight="700" fill="#10002B">UPI</text>
         </g>
       </g>
 

@@ -38,7 +38,7 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-muted/40">
+    <footer className="footer-deep dark border-t border-border text-foreground">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-4 lg:grid-cols-6">
           <div className="col-span-2">

@@ -6,36 +6,37 @@
 /*
  * PayNext — Phase 3 theme: "Violet" (mix of Design 1 Classic + Design 2 Bold, 30 Oct 2026).
  * Uses the exact logo colours: violet #3C096C -> #9D4EDD, green #42BE5C (decorative only).
- * Headings plum #1A1033, body #574F70, lavender surfaces #F6F4FF / #F1E8FF.
+ * Dec 2026: purples from the client palette #10002B #240046 #3C096C #5A189A #7B2CBF #9D4EDD #C77DFF #E0AAFF.
+ * Headings #10002B, body #574F70, lavender surfaces #F9F3FE / #F3E5FD. Dark theme sits on deep purple #10002B.
  * All text colours meet WCAG AA. Font: Poppins. Earlier themes: docs/themes/.
  */
 
 /* Light (default) */
 :root {
   --background: #ffffff;
-  --foreground: #1a1033;            /* plum headings 18:1 */
+  --foreground: #10002b;            /* plum headings 18:1 */
   --card: #ffffff;
-  --card-foreground: #1a1033;
+  --card-foreground: #10002b;
   --popover: #ffffff;
-  --popover-foreground: #1a1033;
+  --popover-foreground: #10002b;
   --primary: #5a189a;               /* brand purple (same in both themes), white text 6.9:1 */
   --primary-foreground: #ffffff;
-  --secondary: #f1e8ff;
-  --secondary-foreground: #1a1033;
-  --muted: #f6f4ff;                 /* lavender surface */
+  --secondary: #f3e5fd;
+  --secondary-foreground: #10002b;
+  --muted: #f9f3fe;                 /* lavender surface */
   --muted-foreground: #574f70;      /* body 7.6:1 (7.0 on lavender) */
   --accent: #3c096c;
   --accent-foreground: #ffffff;
   --destructive: #c62828;
   --destructive-foreground: #ffffff;
-  --border: #ece4fb;
-  --input: #ddd2f5;
+  --border: #efe3f9;
+  --input: #e2cdf3;
   --ring: #5a189a;
 
   --brand: #5a189a;                 /* violet text 6.4:1+ on every light surface */
-  --brand-soft: #f1e8ff;
+  --brand-soft: #f3e5fd;
   --platinum: #5a189a;              /* eyebrow / small label */
-  --nav-text: #1a1033;
+  --nav-text: #10002b;
   --growth: #1e7a34;                /* "yes" / check green, 5.4:1 */
   --surface-raised: #ffffff;
   --hairline: rgba(60, 9, 108, 0.06);
@@ -49,20 +50,20 @@
   --btn-shadow: 0 8px 22px rgba(60, 9, 108, 0.28);
   --btn2-bg: #ffffff;
   --btn2-text: #5a189a;
-  --btn2-border: 1.5px solid #ddd2f5;
+  --btn2-border: 1.5px solid #e2cdf3;
   --icon-btn-bg: #ffffff;
   --page-bg: #ffffff;
   --hero-bg: linear-gradient(120deg, #3c096c 0%, #5a189a 50%, #9d4edd 100%);
   /* illustration palette (switches with the theme) */
-  --art-bg: #f1e8ff;
-  --art-c1: #e3d5ff;
-  --art-c2: #e9deff;
+  --art-bg: #f3e5fd;
+  --art-c1: #ead4fb;
+  --art-c2: #f0e0fc;
   --art-card: #ffffff;
-  --art-line: #e3d5ff;
-  --art-ink: #1a1033;
+  --art-line: #ead4fb;
+  --art-ink: #10002b;
   --art-accent: #3c096c;
-  --art-device: #1a1033;
-  --art-key: #3a2d63;
+  --art-device: #10002b;
+  --art-key: #3c096c;
   --art-sub: #574f70;
   --ill-blob: #f1f1f5;              /* home hero illustration: neutral greys */
   --ill-tile: #f6f6f9;
@@ -73,77 +74,77 @@
 
   --chart-1: #3c096c;
   --chart-2: #9d4edd;
-  --chart-3: #1a1033;
+  --chart-3: #10002b;
   --chart-4: #574f70;
   --chart-5: #42be5c;
   --radius: 1rem;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #1a1033;
+  --sidebar-foreground: #10002b;
   --sidebar-primary: #3c096c;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f1e8ff;
-  --sidebar-accent-foreground: #1a1033;
-  --sidebar-border: #ece4fb;
+  --sidebar-accent: #f3e5fd;
+  --sidebar-accent-foreground: #10002b;
+  --sidebar-border: #efe3f9;
   --sidebar-ring: #3c096c;
 }
 
 /* Dark */
 .dark {
-  --background: #0e0d13;
+  --background: #10002b;
   --foreground: #ffffff;
-  --card: #17161e;
+  --card: #1a0540;
   --card-foreground: #ffffff;
-  --popover: #17161e;
+  --popover: #1a0540;
   --popover-foreground: #ffffff;
-  --primary: #5a189a;               /* white text 7.1:1 */
+  --primary: #7b2cbf;               /* white text 7.1:1 on the deep purple page */
   --primary-foreground: #ffffff;
-  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary: rgba(224, 170, 255, 0.08);
   --secondary-foreground: #ffffff;
-  --muted: #14131a;                 /* section bands, a step lighter than the page */
-  --muted-foreground: #c3c0cf;      /* 10:1 on cards */
+  --muted: #160336;                 /* section bands, a step lighter than the page */
+  --muted-foreground: #cdc2e0;      /* lavender grey, 10:1+ on cards */
   --accent: #c77dff;
   --accent-foreground: #10002b;
   --destructive: #ef5350;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.16);
+  --border: rgba(224, 170, 255, 0.13);
+  --input: rgba(224, 170, 255, 0.22);
   --ring: #c77dff;
 
   --brand: #c77dff;                 /* light violet text, 6.5:1+ */
-  --brand-soft: rgba(90, 24, 154, 0.18);
+  --brand-soft: rgba(123, 44, 191, 0.22);
   --platinum: #c77dff;
   --nav-text: rgba(255, 255, 255, 0.86);
   --growth: #6ee7a0;
-  --surface-raised: #1d1c25;
-  --hairline: rgba(255, 255, 255, 0.05);
+  --surface-raised: #240046;
+  --hairline: rgba(224, 170, 255, 0.06);
   --grad-from: #c77dff;
-  --grad-to: #e9e1ff;
+  --grad-to: #e0aaff;
   --glow-1: rgba(157, 78, 221, 0.3);
   --glow-2: rgba(60, 9, 108, 0.3);
   --stripe: linear-gradient(90deg, #5a189a, #9d4edd);
-  --btn-bg: #5a189a;
+  --btn-bg: #7b2cbf;
   --btn-text: #ffffff;
   --btn-shadow: 0 8px 22px rgba(157, 78, 221, 0.3);
-  --btn2-bg: rgba(255, 255, 255, 0.08);
+  --btn2-bg: rgba(224, 170, 255, 0.08);
   --btn2-text: #ffffff;
-  --btn2-border: 1px solid rgba(201, 191, 234, 0.28);
-  --icon-btn-bg: rgba(255, 255, 255, 0.1);
-  --page-bg: #0e0d13;
+  --btn2-border: 1px solid rgba(224, 170, 255, 0.3);
+  --icon-btn-bg: rgba(224, 170, 255, 0.1);
+  --page-bg: #10002b;
   --hero-bg: linear-gradient(120deg, #3c096c 0%, #5a189a 50%, #9d4edd 100%); /* same purple as light */
-  --art-bg: #1b1a23;
-  --art-c1: #24222f;
-  --art-c2: #211f2b;
-  --art-card: #17161e;
-  --art-line: #363345;
+  --art-bg: #1a0540;
+  --art-c1: #240046;
+  --art-c2: #1f0444;
+  --art-card: #1a0540;
+  --art-line: #3c096c;
   --art-ink: #ffffff;
   --art-accent: #c77dff;
-  --art-device: #2c2a3a;
-  --art-key: #4a4660;
-  --art-sub: #b9b4c9;
-  --ill-blob: #17161e;
-  --ill-tile: #1f1e27;
-  --ill-bar: #3a3848;
+  --art-device: #240046;
+  --art-key: #5a189a;
+  --art-sub: #cdc2e0;
+  --ill-blob: #1a0540;
+  --ill-tile: #240046;
+  --ill-bar: #3c096c;
   --hero-tone: #c77dff;
   --ill-accent: #9d4edd;
 
@@ -153,13 +154,13 @@
   --chart-4: rgba(255, 255, 255, 0.8);
   --chart-5: #42be5c;
 
-  --sidebar: #17161e;
+  --sidebar: #1a0540;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #5a189a;
+  --sidebar-primary: #7b2cbf;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: rgba(255, 255, 255, 0.08);
+  --sidebar-accent: rgba(224, 170, 255, 0.08);
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgba(201, 191, 234, 0.16);
+  --sidebar-border: rgba(224, 170, 255, 0.16);
   --sidebar-ring: #c77dff;
 }
 
@@ -650,7 +651,7 @@ a:hover svg.lucide-arrow-up-right {
   background: var(--brand);
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #3a3848;
+  background: #3c096c;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
   background: var(--brand);
@@ -661,7 +662,7 @@ a:hover svg.lucide-arrow-up-right {
     scrollbar-color: #c9c6d6 transparent;
   }
   html.dark {
-    scrollbar-color: #3a3848 transparent;
+    scrollbar-color: #3c096c transparent;
   }
 }
 
@@ -676,12 +677,12 @@ a:hover svg.lucide-arrow-up-right {
 .dark .hero-soft {
   background:
     radial-gradient(ellipse 50% 60% at 85% 0%, rgba(157, 78, 221, 0.07), transparent 70%),
-    linear-gradient(180deg, #131219 0%, #0e0d13 100%);
+    linear-gradient(180deg, #1a0540 0%, #10002b 100%);
 }
 .hero-soft .hero-grid {
   background-image:
-    linear-gradient(rgba(26, 16, 51, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(26, 16, 51, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(16, 0, 43, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 0, 43, 0.04) 1px, transparent 1px);
 }
 .dark .hero-soft .hero-grid {
   background-image:
@@ -698,7 +699,7 @@ a:hover svg.lucide-arrow-up-right {
 .dark .panel-deep {
   background:
     radial-gradient(ellipse 60% 80% at 100% 0%, rgba(157, 78, 221, 0.3), transparent 65%),
-    linear-gradient(135deg, #1c1535 0%, #241a48 100%);
+    linear-gradient(135deg, #240046 0%, #3c096c 100%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 .hero-grid {
@@ -709,7 +710,7 @@ a:hover svg.lucide-arrow-up-right {
   mask-image: radial-gradient(ellipse 70% 70% at 70% 40%, #000 20%, transparent 75%);
 }
 .hero-shimmer {
-  background: linear-gradient(100deg, #ffffff 20%, #d9c7ff 40%, #ffffff 60%);
+  background: linear-gradient(100deg, #ffffff 20%, #e0aaff 40%, #ffffff 60%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -766,7 +767,7 @@ a:hover svg.lucide-arrow-up-right {
   color: #ffffff;
 }
 .dark .hero-accent {
-  color: #0e0d13;
+  color: #10002b;
 }
 
 /* Home hero entrance (Dec 2026): plays once on load, then the hero stays still. No loops. */
@@ -792,4 +793,11 @@ a:hover svg.lucide-arrow-up-right {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero-ill:hover .hi-card-hover { transform: translate(-6px, -8px); }
   .hero-ill:hover .hi-phone-hover { transform: translate(6px, -10px); }
+}
+
+/* Footer (Dec 2026): deep palette purple in both themes; it uses the dark tokens via the .dark class. */
+.footer-deep {
+  background:
+    radial-gradient(ellipse 50% 70% at 100% 0%, rgba(123, 44, 191, 0.22), transparent 70%),
+    linear-gradient(180deg, #160336 0%, #10002b 100%);
 }

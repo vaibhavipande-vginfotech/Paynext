@@ -135,7 +135,7 @@ export default function SolutionsTabs() {
                     transition={{ duration: 0.4, delay: 0.1 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
                     className="flex gap-3 text-sm font-medium text-foreground">
                     <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-growth">
-                      <Check className="h-3 w-3 text-white dark:text-[#0E0D13]" strokeWidth={3} aria-hidden="true" />
+                      <Check className="h-3 w-3 text-white dark:text-[#10002B]" strokeWidth={3} aria-hidden="true" />
                     </span>
                     {p}
                   </motion.li>

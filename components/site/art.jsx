@@ -24,7 +24,7 @@ export function Art({ kind }) {
           {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={158 + c * 26} y={165 + r * 26} width="20" height="16" rx="4" style={{ fill: r === 2 && c === 1 ? "#9D4EDD" : r === 2 && c === 2 ? "#42BE5C" : "var(--art-key)" }} />))}
           <g transform="rotate(-14 300 110)">
             <rect x="240" y="80" width="120" height="76" rx="12" fill="#9D4EDD" />
-            <rect x="256" y="98" width="24" height="18" rx="4" fill="#E3D5FF" />
+            <rect x="256" y="98" width="24" height="18" rx="4" fill="#EAD4FB" />
             <rect x="256" y="132" width="60" height="7" rx="3" fill="#E0AAFF" />
           </g>
           <path d="M268 175 q14 14 0 28 M282 168 q22 21 0 42" stroke="#42BE5C" strokeWidth="5" fill="none" strokeLinecap="round" />
@@ -37,7 +37,7 @@ export function Art({ kind }) {
           <rect x="60" y="55" width="280" height="190" rx="16" style={{ fill: "var(--art-card)", stroke: "var(--art-line)" }} strokeWidth="2" />
           <rect x="60" y="55" width="280" height="32" rx="16" style={{ fill: "var(--art-c1)" }} />
           {[0, 1, 2].map((i) => <circle key={i} cx={82 + i * 16} cy="71" r="5" fill={["#9D4EDD", "#E0AAFF", "#42BE5C"][i]} />)}
-          <rect x="84" y="108" width="140" height="10" rx="5" fill="#E3D5FF" />
+          <rect x="84" y="108" width="140" height="10" rx="5" fill="#EAD4FB" />
           <rect x="84" y="130" width="230" height="30" rx="8" style={{ fill: "var(--art-c2)", stroke: "var(--art-line)" }} />
           <rect x="84" y="170" width="110" height="30" rx="8" style={{ fill: "var(--art-c2)", stroke: "var(--art-line)" }} />
           <rect x="204" y="170" width="110" height="30" rx="8" style={{ fill: "var(--art-c2)", stroke: "var(--art-line)" }} />
@@ -60,7 +60,7 @@ export function Art({ kind }) {
               const c = i % 7
               const corner = (r < 2 && c < 2) || (r < 2 && c > 4) || (r > 4 && c < 2)
               const on = corner || (r * 3 + c * 5) % 4 === 0
-              return on ? <rect key={i} x={c * 11} y={r * 11} width="10" height="10" rx="2" fill={corner ? "#3C096C" : "#1A1033"} /> : null
+              return on ? <rect key={i} x={c * 11} y={r * 11} width="10" height="10" rx="2" fill={corner ? "#3C096C" : "#10002B"} /> : null
             })}
           </g>
           <rect x="167" y="186" width="76" height="22" rx="11" fill="#42BE5C" />
@@ -75,7 +75,7 @@ export function Art({ kind }) {
           {frame}
           <rect x="110" y="45" width="180" height="225" rx="16" style={{ fill: "var(--art-device)" }} />
           <rect x="130" y="65" width="140" height="80" rx="8" fill="#5A189A" />
-          <rect x="146" y="82" width="70" height="8" rx="4" fill="#E3D5FF" />
+          <rect x="146" y="82" width="70" height="8" rx="4" fill="#EAD4FB" />
           <rect x="146" y="98" width="100" height="8" rx="4" fill="#E0AAFF" />
           <rect x="146" y="114" width="54" height="16" rx="5" fill="#42BE5C" />
           {[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect key={`${r}${c}`} x={140 + c * 24} y={160 + r * 20} width="18" height="13" rx="3" style={{ fill: "var(--art-key)" }} />))}
@@ -100,7 +100,7 @@ export function Art({ kind }) {
           <rect x="216" y="190" width="30" height="9" rx="4" fill="#9D4EDD" />
           <g transform="rotate(-18 85 110)">
             <rect x="50" y="88" width="72" height="46" rx="8" fill="#9D4EDD" />
-            <rect x="60" y="99" width="16" height="12" rx="3" fill="#E3D5FF" />
+            <rect x="60" y="99" width="16" height="12" rx="3" fill="#EAD4FB" />
           </g>
           <path d="M128 112 q9 9 0 18" stroke="#42BE5C" strokeWidth="4" fill="none" strokeLinecap="round" />
           <rect x="90" y="276" width="240" height="4" rx="2" fill="#E0AAFF" />
@@ -113,9 +113,9 @@ export function Art({ kind }) {
           <g transform="rotate(-10 200 150)">
             <rect x="110" y="90" width="190" height="120" rx="16" fill="#5A189A" />
             <rect x="130" y="72" width="190" height="120" rx="16" fill="#3C096C" />
-            <rect x="150" y="96" width="34" height="26" rx="5" fill="#E3D5FF" />
-            <text x="150" y="160" fontSize="15" fontWeight="700" fill="#E3D5FF" letterSpacing="3">•••• 4821</text>
-            <path d="M282 100 q8 10 0 20 M292 94 q14 16 0 32" stroke="#E3D5FF" strokeWidth="3" fill="none" strokeLinecap="round" />
+            <rect x="150" y="96" width="34" height="26" rx="5" fill="#EAD4FB" />
+            <text x="150" y="160" fontSize="15" fontWeight="700" fill="#EAD4FB" letterSpacing="3">•••• 4821</text>
+            <path d="M282 100 q8 10 0 20 M292 94 q14 16 0 32" stroke="#EAD4FB" strokeWidth="3" fill="none" strokeLinecap="round" />
           </g>
           <rect x="44" y="44" width="96" height="30" rx="8" style={{ fill: "var(--art-card)", stroke: "var(--art-line)" }} />
           <text x="92" y="64" textAnchor="middle" fontSize="12" fontWeight="600" style={{ fill: "var(--art-ink)" }}>Tokenised</text>
@@ -157,7 +157,7 @@ export function Art({ kind }) {
             <rect key={i} x={74 + i * 26} y={236 - h} width="16" height={h} rx="4" fill={i === 5 ? "#3C096C" : "#E0AAFF"} />
           ))}
           <path d="M74 196 L100 184 L126 190 L152 166 L178 174 L204 146 L230 152" stroke="#42BE5C" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="294" cy="196" r="30" fill="none" stroke="#E3D5FF" strokeWidth="12" />
+          <circle cx="294" cy="196" r="30" fill="none" stroke="#EAD4FB" strokeWidth="12" />
           <path d="M294 166 a30 30 0 1 1 -28 41" fill="none" stroke="#3C096C" strokeWidth="12" />
         </svg>
       )
@@ -165,7 +165,7 @@ export function Art({ kind }) {
       return (
         <svg {...common}>
           {frame}
-          <rect x="50" y="50" width="230" height="170" rx="16" fill="#1A1033" />
+          <rect x="50" y="50" width="230" height="170" rx="16" fill="#10002B" />
           {[0, 1, 2].map((i) => <circle key={i} cx={70 + i * 14} cy="70" r="4" fill="#574F70" />)}
           {[[70, 96, 110, "#42BE5C"], [70, 116, 150, "#9D4EDD"], [86, 136, 90, "#E0AAFF"], [86, 156, 130, "#42BE5C"], [70, 176, 70, "#9D4EDD"]].map(([x, y, w, c], i) => (
             <rect key={i} x={x} y={y} width={w} height="8" rx="4" fill={c} />
@@ -205,7 +205,7 @@ export function Art({ kind }) {
           <path d="M70 230 v-34 q0 -18 18 -22 l30 -6 q12 -26 34 -26 h40 q20 0 30 26 l14 4 q14 4 14 18 v40 z" fill="#9D4EDD" />
           <circle cx="104" cy="232" r="16" style={{ fill: "var(--art-device)" }} />
           <circle cx="204" cy="232" r="16" style={{ fill: "var(--art-device)" }} />
-          <rect x="148" y="150" width="40" height="18" rx="4" fill="#E3D5FF" />
+          <rect x="148" y="150" width="40" height="18" rx="4" fill="#EAD4FB" />
           <rect x="300" y="160" width="70" height="30" rx="8" style={{ fill: "var(--art-card)", stroke: "var(--art-line)" }} />
           <text x="335" y="180" textAnchor="middle" fontSize="12" fontWeight="700" style={{ fill: "var(--art-accent)" }}>FASTag</text>
         </svg>
