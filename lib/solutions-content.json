@@ -274,7 +274,7 @@
         "title": "OEM Compatibility (Key Differentiator)",
         "desc": "PayNext ATM switch is OEM-agnostic and fully compatible with:",
         "bullets": [
-          "NCR, Diebold Nixdorf, Hitachi, Vortex, and other ATM providers",
+          "NCR, Diebold Nixdorf, Vortex, and other ATM providers",
           "Multiple ATM middleware systems",
           "Legacy and modern ATM infrastructures"
         ],

@@ -76,7 +76,7 @@ const organization = {
   telephone: contact.phone,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'A-1, Esspee Tower, 2nd Floor, Datta Pada Road, Opp Oberoy Sky City, Borivali East',
+    streetAddress: '501, B-Wing, Western Edge-II, Western Express Highway, Near Magathane Metro Station, Borivali East',
     addressLocality: 'Mumbai',
     addressRegion: 'Maharashtra',
     postalCode: '400066',
