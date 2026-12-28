@@ -271,16 +271,6 @@
         "note": "Supports domestic and interoperable transactions across networks."
       },
       {
-        "title": "Multi-Network Integration",
-        "desc": "Our switch enables seamless connectivity with:",
-        "bullets": [
-          "Card Networks (RuPay, Visa, Mastercard)",
-          "Interchange networks (as per bank integrations)",
-          "Sponsor / settlement banks"
-        ],
-        "note": "Ensuring interoperability and high transaction success rates."
-      },
-      {
         "title": "OEM Compatibility (Key Differentiator)",
         "desc": "PayNext ATM switch is OEM-agnostic and fully compatible with:",
         "bullets": [

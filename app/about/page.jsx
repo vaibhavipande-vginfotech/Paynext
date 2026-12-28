@@ -4,7 +4,7 @@ import { Container, Eyebrow, Reveal, IconTile } from '@/components/site/primitiv
 import { CountUp } from '@/components/site/motion'
 import PageHero from '@/components/site/page-hero'
 import CtaBand from '@/components/site/cta-band'
-import { about, brand, stats, statsExtra, clients, compliance } from '@/lib/site-content'
+import { about, brand, stats, statsExtra, compliance } from '@/lib/site-content'
 import { pageMeta } from '@/lib/seo'
 import { legacy } from '@/lib/legacy-content'
 import WordReveal from "@/components/site/word-reveal"
@@ -18,15 +18,16 @@ const valueIcons = [ShieldCheck, Zap, Search, Cpu]
 
 // Content from the current website — approved by the client (Sankar, 29 Sep 2026) for this
 // iteration; to be refined in the next iteration.
+// [CHANGES Dec 2026] Order and founding year per updated client doc; re-dated from 2019.
 const milestones = [
-  { year: '2017', title: 'PayNext Founded', description: 'Incorporated in Mumbai with a vision to modernize institutional payment infrastructure and offer end-to-end digital payment solutions across India.' },
-  { year: '2018', title: 'First Bank Partnership', description: 'Onboarded first commercial bank client. Launched POS / MPOS services across acquiring and card scheme networks including RuPay, Mastercard and Visa.' },
-  { year: '2019', title: 'PCI-DSS Certification', description: 'Achieved PCI-DSS compliant infrastructure certification, enabling onboarding of regulated bank and fintech clients at scale.' },
+  { year: '2019', title: 'PayNext Founded', description: 'Incorporated in Mumbai with a vision to modernize institutional payment infrastructure and offer end-to-end digital payment solutions across India.' },
   { year: '2020', title: 'PerseusPay & VISTA Launch', description: 'Released PerseusPay (core switching) and VISTA (acquiring management), covering the full acquiring lifecycle for financial institutions.' },
-  { year: '2021', title: 'Expanded Client Ecosystem', description: 'Onboarded YES Bank, Federal Bank, RBL Bank and a growing base of fintech clients including Mswipe, Cashfree and CC Avenue.' },
-  { year: '2022', title: 'Europa Platform', description: 'Introduced Europa — dynamic multi-bank payment orchestration with API-based intelligent routing engine for improved authorization and cost optimization.' },
-  { year: '2023', title: '₹18 Trillion Processed', description: 'Crossed ₹18 trillion in cumulative transaction volume processed. Grew to serve 12+ marquee client institutions across banking and fintech.' },
-  { year: '2024', title: '7+ Years of Operations', description: 'Over 7 years of trusted infrastructure operations with 99.99% platform uptime and average implementation timeline of just 1 week.' },
+  { year: '2021', title: 'Europa Platform', description: 'Introduced Europa — dynamic multi-bank payment orchestration with API-based intelligent routing engine for improved authorization and cost optimization.' },
+  { year: '2022', title: 'PCI-DSS Certification', description: 'Achieved PCI-DSS compliant infrastructure certification, enabling onboarding of regulated bank and fintech clients at scale.' },
+  { year: '2023', title: 'Bank & Aggregator Partnership', description: 'Onboarded first commercial bank client. Launched POS / MPOS services across acquiring and card scheme networks including Visa, Mastercard and American Express.' },
+  { year: '2024', title: 'Expanded Client Ecosystem', description: 'Onboarded a growing base of banks and fintech clients across the acquiring and card-scheme networks.' },
+  { year: '2025', title: '₹36 Trillion Processed', description: 'Crossed ₹36 trillion in cumulative transaction volume processed. Grew to serve 12+ marquee client institutions across banking and fintech.' },
+  { year: '2026', title: '8+ Years of Operations', description: 'Over 8 years of trusted infrastructure operations with 99.99% platform uptime and an average implementation timeline of 1 week.' },
 ]
 
 const team = [
@@ -34,25 +35,25 @@ const team = [
     name: 'Maulik Joshi',
     role: 'Founder & Managing Director — Business Development',
     image: '/images/team/maulik-joshi.jpg',
-    bio: 'With over 20 years of rich experience in the financial services industry, Maulik is the Founder and Managing Director of PayNext. Prior to co-founding PayNext, he was the Vice President, Sales for Digital Business at Hitachi Payment Services. A B.Com Graduate from Mumbai University and Diploma holder in Business Management from NMIMS — Maulik was also a part of ICICI Bank and Citibank prior to joining HDFC.',
+    bio: 'With over 20 years of rich experience in the financial services industry, Maulik is the Founder and Managing Director of PayNext. Prior to co-founding PayNext, he was the Vice President, Sales for Digital Business at a leading digital payments company. A B.Com Graduate from Mumbai University and Diploma holder in Business Management from NMIMS — Maulik was also a part of ICICI Bank and Citibank prior to joining HDFC.',
   },
   {
     name: 'Manoj Achrekar',
-    role: 'Co-Founder & Project Director',
+    role: 'Co-Founder & Director — Projects',
     image: '/images/team/manoj.jpg',
-    bio: 'Manoj brings over 20 years of experience to his role as Co-Founder and Director, Projects, at PayNext. He has been an integral part of the financial services industry with his stint as Assistant Vice President, Projects in the Technology Department at Hitachi Payment Services. A B.Sc. Graduate from Mumbai University, Manoj also worked at ICICI Bank during the early days of his career.',
+    bio: 'Manoj brings over 20 years of experience to his role as Co-Founder and Director, Projects, at PayNext. He has been an integral part of the financial services industry with his stint as Assistant Vice President, Projects in the Technology Department at a leading payment technology company. A B.Sc. Graduate from Mumbai University, Manoj also worked at ICICI Bank during the early days of his career.',
   },
   {
     name: 'Abhishek Mukhopadhyay',
-    role: 'Co-Founder & Director, Technology & Infrastructure',
+    role: 'Co-Founder & Director — Technology & Infrastructure',
     image: '/images/team/abhishek.jpg',
-    bio: 'Well-versed and highly skilled in the technological landscape, Abhishek is the Co-Founder and Director of Technology and Infrastructure at PayNext. Prior to this, he was the Chief Technology Officer (CTO) at M-swipe Technologies Pvt. Ltd and Sr. Vice President, Technology at Hitachi Payments Pvt. Ltd. His technology journey began at Euronet Services India Pvt Ltd as a Senior Software Engineer.',
+    bio: 'Well-versed and highly skilled in the technological landscape, Abhishek is the Co-Founder and Director of Technology and Infrastructure at PayNext. Prior to this, he was the Chief Technology Officer (CTO) at M-swipe Technologies Pvt. Ltd and Sr. Vice President, Technology at a leading payments company. His technology journey began at Euronet Services India Pvt Ltd as a Senior Software Engineer.',
   },
   {
     name: 'Sulesh Sivan',
     role: 'Co-Founder & Director — Operations & Reconciliation',
     image: '/images/team/sulesh.jpg',
-    bio: 'Backed by over 18 years of rich experience in the payment processing industry, Sulesh is the Co-Founder and Director of Operations & Reconciliation at PayNext. Prior to PayNext, he was the Sr. Vice President at Hitachi Payment Services and Venture Infotek (now Worldline). He has gained vast expertise in customer service, vendor management, relationship management, and reconciliation.',
+    bio: 'Backed by over 18 years of rich experience in the payment processing industry, Sulesh is the Co-Founder and Director of Operations & Reconciliation at PayNext. Prior to PayNext, he was the Sr. Vice President at a leading payment services company and began his career as a Test Analyst at Worldline (Formerly Venture Infotek). He has gained vast expertise in customer service, vendor management, relationship management, and reconciliation.',
   },
 ]
 
@@ -223,12 +224,8 @@ export default function AboutPage() {
       ))}
 
       <section className="border-t border-border py-24">
-        <Container className="grid gap-5 lg:grid-cols-2">
-          <Reveal className="hover-card rounded-3xl border border-border bg-card p-8">
-            <Eyebrow>Client Ecosystem</Eyebrow>
-            <p className="mt-4 leading-relaxed text-foreground/90">{clients.join(', ')}</p>
-          </Reveal>
-          <Reveal delay={0.08} className="hover-card rounded-3xl border border-border bg-card p-8">
+        <Container>
+          <Reveal className="hover-card mx-auto max-w-2xl rounded-3xl border border-border bg-card p-8">
             <Eyebrow>Compliance &amp; Network Ecosystem</Eyebrow>
             <p className="mt-4 text-foreground/90">{compliance.networks}</p>
             <p className="mt-2 text-foreground/90">{compliance.pci}</p>

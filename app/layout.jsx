@@ -25,7 +25,7 @@ export const metadata = {
   description: brand.positioning,
   applicationName: 'PayNext',
   keywords: [
-    'PayNext', 'PayNext+', 'PerseusPay', 'VISTA', 'Europa', 'CocoNet', 'Certified Technology Service Provider', 'TSP',
+    'PayNext', 'PayNext+', 'PerseusPay', 'VISTA', 'Europa', 'Certified Technology Service Provider', 'TSP',
     'payment switching', 'card processing', 'acquiring', 'issuance', 'payment orchestration', 'multi-bank routing',
     'POS', 'IPG', 'UPI', 'NCMC', 'NETC', 'Micro ATM', 'ATM switching', 'Mumbai',
   ],
@@ -70,7 +70,7 @@ const organization = {
   image: `${SITE_URL}/og.png`,
   description: brand.positioning,
   slogan: 'One Switch. Every Channel. Total Control.',
-  foundingDate: '2017',
+  foundingDate: '2019',
   foundingLocation: 'Mumbai, India',
   email: contact.email,
   telephone: contact.phone,

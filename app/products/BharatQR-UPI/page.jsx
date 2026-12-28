@@ -1,6 +1,5 @@
 import { QrCode, CreditCard, Shield, RefreshCw, FileText, Headphones, Monitor, Globe } from 'lucide-react'
 import ProductPage from '@/components/site/product-page'
-import { oldServiceList } from '@/lib/legacy-content'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta("/products/BharatQR-UPI", {
@@ -8,8 +7,18 @@ export const metadata = pageMeta("/products/BharatQR-UPI", {
   description: 'Interoperable QR payments across MasterCard, Visa and RuPay. Dynamic or static QR codes — no POS machine required.',
 })
 
-// Same list as the old website's product page.
-const features = oldServiceList
+// Service list for this page — "Field Services & Terminal Deployment" renamed to "Field Services & QR Deployment" per client (Dec 2026).
+const features = [
+  "Supports Card Schemes like RUPAY, MasterCard, Visa and American Express",
+  "On Us Connectivity",
+  "PCI-DSS Certified Infrastructure",
+  "Inter-Change Calculation",
+  "Reconciliation & Settlement",
+  "Merchant Payments",
+  "Smart Dispute Management",
+  "Field Services & QR Deployment",
+  "Customer Support",
+]
 
 const featureIcons = {
   'Supports Card Schemes like RUPAY, MasterCard, Visa and American Express': CreditCard,
@@ -19,7 +28,7 @@ const featureIcons = {
   'Reconciliation & Settlement': FileText,
   'Merchant Payments': CreditCard,
   'Smart Dispute Management': Shield,
-  'Field Services & Terminal Deployment': Monitor,
+  'Field Services & QR Deployment': Monitor,
   'Customer Support': Headphones,
 }
 

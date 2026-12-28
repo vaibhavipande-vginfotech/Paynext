@@ -214,11 +214,11 @@ export function Art({ kind }) {
 }
 
 // Phase 3 hero: violet panel (Design 2 "Bold") with the PerseusPay tagline and the positioning line.
-// Networks come from the master doc ("Visa, Mastercard, RuPay, and NPCI ecosystems"); audiences from the deck.
+// Networks per client change (Dec 2026): Visa, Mastercard, NPCI, American Express; audiences from the deck.
 const NODES = [
   { label: "Visa", x: 92, y: 70 },
   { label: "Mastercard", x: 260, y: 38 },
-  { label: "RuPay", x: 428, y: 70 },
+  { label: "Amex", x: 428, y: 70 },
   { label: "Fintechs", x: 92, y: 310 },
   { label: "Banks", x: 260, y: 342 },
   { label: "NPCI", x: 428, y: 310 },
@@ -243,7 +243,7 @@ export function NetworkDiagram({ intro = false }) {
       viewBox="0 0 520 380"
       className="h-auto w-full"
       role="img"
-      aria-label="PayNext at the centre, connected to Visa, Mastercard, RuPay, NPCI, banks and fintechs"
+      aria-label="PayNext at the centre, connected to Visa, Mastercard, Amex, NPCI, banks and fintechs"
     >
       <defs>
         <radialGradient id="pn-core" cx="50%" cy="35%" r="70%">

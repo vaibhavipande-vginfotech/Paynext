@@ -9,7 +9,6 @@ import { SITE_URL } from "@/lib/seo"
 const LABELS = {
   platform: "PayNext+ Platform",
   vista: "VISTA",
-  coconet: "CocoNet",
   intelligence: "Intelligence Layer",
   products: "Products",
   "POS-MPOS": "POS / MPOS",
@@ -19,6 +18,7 @@ const LABELS = {
   "atm-switching": "ATM Switching",
   ncmc: "NCMC",
   "netc-switching": "NETC Switching",
+  "emv-l3-certification": "EMV L3 Certification",
   "who-we-serve": "Who We Serve",
   about: "About Us",
   careers: "Careers",

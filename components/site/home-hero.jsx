@@ -24,9 +24,6 @@ function HeroIllustration() {
       <g className="hi-pop" style={d(150)}>
         <rect x="70" y="60" width="400" height="280" rx="22" style={card} strokeWidth="2" />
         {[0, 1, 2].map((i) => <circle key={i} cx={96 + i * 15} cy="84" r="4.5" style={{ fill: "var(--ill-bar)" }} />)}
-        <rect x="380" y="76" width="68" height="16" rx="8" fill="#E8FBEF" />
-        <circle cx="393" cy="84" r="4" fill="#42BE5C" />
-        <text x="402" y="88" fontSize="10" fontWeight="600" fill="#1E7A34">Live</text>
 
         <g className="hi-fade" style={d(450)}>
           <rect x="94" y="108" width="168" height="62" rx="12" style={{ fill: "var(--ill-tile)" }} />
@@ -94,7 +91,7 @@ function HeroIllustration() {
       </g>
 
       {/* Networks */}
-      {["Visa", "Mastercard", "RuPay", "NPCI"].map((n, i) => (
+      {["Visa", "Mastercard", "NPCI", "Amex"].map((n, i) => (
         <g key={n} className="hi-up" style={d(300 + i * 90)}>
           <rect x={92 + i * 84} y="18" width={76} height="28" rx="14" style={card} />
           <text x={130 + i * 84} y="36" textAnchor="middle" fontSize="11" fontWeight="600" style={ink}>{n}</text>
@@ -119,7 +116,7 @@ export default function HomeHero() {
         <Container className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
           <div>
             <p className="hi-up inline-flex items-center gap-2 rounded-full bg-card px-3 py-1.5 text-xs font-semibold text-foreground ring-1 ring-border" style={d(0)}>
-              <ShieldCheck className="h-3.5 w-3.5 text-[var(--hero-tone)]" aria-hidden="true" /> Certified TSP · Visa · Mastercard · RuPay · NPCI
+              <ShieldCheck className="h-3.5 w-3.5 text-[var(--hero-tone)]" aria-hidden="true" /> Certified TSP · Visa · Mastercard · NPCI · American Express
             </p>
             {/* PerseusPay tagline — Content Master Document */}
             <h1 className="hi-up mt-6 text-[2.6rem] leading-[1.05] text-foreground sm:text-5xl lg:text-[4rem]" style={d(80)}>

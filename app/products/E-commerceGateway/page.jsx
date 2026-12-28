@@ -1,6 +1,5 @@
 import { Globe, CreditCard, Shield, RefreshCw, FileText, Headphones, Monitor, QrCode } from 'lucide-react'
 import ProductPage from '@/components/site/product-page'
-import { oldServiceList } from '@/lib/legacy-content'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta("/products/E-commerceGateway", {
@@ -8,8 +7,18 @@ export const metadata = pageMeta("/products/E-commerceGateway", {
   description: 'Instant & hassle-free online payment solutions. Secure, real-time transactions with best-in-class fraud detection for your e-commerce business.',
 })
 
-// Same list as the old website's product page.
-const features = oldServiceList
+// Service list for this page — "Field Services & Terminal Deployment" replaced by "Merchant Plug-in (MPI)" per client (Dec 2026).
+const features = [
+  "Supports Card Schemes like RUPAY, MasterCard, Visa and American Express",
+  "On Us Connectivity",
+  "PCI-DSS Certified Infrastructure",
+  "Inter-Change Calculation",
+  "Reconciliation & Settlement",
+  "Merchant Payments",
+  "Smart Dispute Management",
+  "Merchant Plug-in (MPI)",
+  "Customer Support",
+]
 
 const featureIcons = {
   'Supports Card Schemes like RUPAY, MasterCard, Visa and American Express': CreditCard,
@@ -19,7 +28,7 @@ const featureIcons = {
   'Reconciliation & Settlement': FileText,
   'Merchant Payments': CreditCard,
   'Smart Dispute Management': Shield,
-  'Field Services & Terminal Deployment': Monitor,
+  'Merchant Plug-in (MPI)': Shield,
   'Customer Support': Headphones,
 }
 

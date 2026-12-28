@@ -12,46 +12,38 @@ import { Art } from "@/components/site/art"
 //  - POS / E-Commerce / Bharat QR: approved old-site product page text
 const caps = (key, skip = []) => content[key].capabilities.map((c) => c.title).filter((t) => !skip.includes(t)).slice(0, 4)
 
+// [CHANGES Dec 2026] Order per client: E-Commerce, POS/MPOS/SoftPOS, UPI, NCMC, ATM, NETC, Bharat QR.
+// Bharat QR & UPI separated into two tabs. UPI/Bharat QR standalone product-page copy pending client text.
 const TABS = [
-  {
-    id: "pos",
-    tab: "POS / MPOS",
-    eyebrow: "Products",
-    title: "POS / MPOS Solutions",
-    lead: "Simplify your business processes with our comprehensive POS solutions.",
-    points: ["Supports Card Schemes like RUPAY, MasterCard, Visa and American Express", "Reconciliation & Settlement", "Merchant Payments", "BQR Available on POS"],
-    href: "/products/POS-MPOS",
-    art: "pos",
-  },
   {
     id: "ecom",
     tab: "E-Commerce",
     eyebrow: "Products",
     title: "E-Commerce Gateway",
     lead: "Instant & hassle-free online payment solutions for your e-commerce business.",
-    points: ["Supports Card Schemes: RuPay, MasterCard, Visa & American Express", "Best-in-Class Fraud Detection & Prevention", "Seamless, Localised Checkout Experience", "Reconciliation & Settlement"],
+    points: ["Supports Card Schemes: RuPay, MasterCard, Visa & American Express", "Best-in-Class Fraud Detection & Prevention", "Merchant Plug-in (MPI)", "Reconciliation & Settlement"],
     href: "/products/E-commerceGateway",
     art: "ecom",
   },
   {
-    id: "bqr",
-    tab: "Bharat QR & UPI",
+    id: "pos",
+    tab: "POS / MPOS / SoftPOS",
     eyebrow: "Products",
-    title: "Bharat QR & UPI",
-    lead: "Decoding the puzzle to swift payment with interoperable QR solutions.",
-    points: ["Interoperable QR across RuPay, MasterCard & Visa", "Dynamic & Static QR Codes — No POS Machine Required", "Reconciliation & Settlement"],
-    href: "/products/BharatQR-UPI",
-    art: "qr",
+    title: "POS / MPOS / SoftPOS Solutions",
+    lead: "Simplify your business processes with our comprehensive POS, MPOS and SoftPOS solutions.",
+    points: ["Supports card schemes: Visa, Mastercard, American Express, RuPay & RuPay International Affiliates (Diners, Discover, JCB, CUP)", "Reconciliation & Settlement", "Merchant Payments", "SoftPOS & BQR Available on POS"],
+    href: "/products/POS-MPOS",
+    art: "pos",
   },
   {
-    id: "atm",
-    tab: "ATM",
-    eyebrow: "Solutions",
-    title: "ATM Switching Solutions",
-    lead: content.atm.hero.join(" "),
-    points: caps("atm"),
-    href: "/solutions/atm-switching",
-    art: "atm",
+    id: "upi",
+    tab: "UPI",
+    eyebrow: "Products",
+    title: "UPI Solutions",
+    lead: "Swift account-to-account payments with UPI, collected by VPA or QR.",
+    points: ["UPI Payments via VPA & QR", "Dynamic & Static QR Codes — No POS Machine Required", "Reconciliation & Settlement"],
+    href: "/products/BharatQR-UPI",
+    art: "qr",
   },
   {
     id: "ncmc",
@@ -64,6 +56,16 @@ const TABS = [
     art: "transit",
   },
   {
+    id: "atm",
+    tab: "ATM",
+    eyebrow: "Solutions",
+    title: "ATM Switching Solutions",
+    lead: content.atm.hero.join(" "),
+    points: caps("atm"),
+    href: "/solutions/atm-switching",
+    art: "atm",
+  },
+  {
     id: "netc",
     tab: "NETC",
     eyebrow: "Solutions",
@@ -72,6 +74,16 @@ const TABS = [
     points: caps("netc"),
     href: "/solutions/netc-switching",
     art: "toll",
+  },
+  {
+    id: "bqr",
+    tab: "Bharat QR",
+    eyebrow: "Products",
+    title: "Bharat QR",
+    lead: "Decoding the puzzle to swift payment with interoperable QR solutions.",
+    points: ["Interoperable QR across RuPay, MasterCard & Visa", "Dynamic & Static QR Codes — No POS Machine Required", "Reconciliation & Settlement"],
+    href: "/products/BharatQR-UPI",
+    art: "qr",
   },
 ]
 

@@ -96,7 +96,7 @@ export default function Footer() {
 
         <div className="mt-12 border-t border-border pt-8">
           <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} {contact.legalName}. All rights reserved.
+            &copy; 2019 {contact.legalName}. All rights reserved.
           </p>
         </div>
       </div>

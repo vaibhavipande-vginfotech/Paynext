@@ -26,7 +26,7 @@ const menus = [
         items: pillars.map((p) => ({ name: p.name, href: `/platform#${p.id}`, desc: p.lines.join(" · "), icon: p.icon })),
       },
       {
-        title: "VISTA · CocoNet · Intelligence Layer",
+        title: "VISTA · Intelligence Layer",
         items: layers.map((l) => ({ name: l.name, href: l.href, desc: l.tag, icon: l.icon })),
       },
     ],
