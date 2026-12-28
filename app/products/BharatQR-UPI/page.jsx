@@ -4,12 +4,12 @@ import { pageMeta } from '@/lib/seo'
 
 export const metadata = pageMeta("/products/BharatQR-UPI", {
   title: 'Bharat QR & UPI | PayNext',
-  description: 'Interoperable QR payments across MasterCard, Visa and RuPay. Dynamic or static QR codes — no POS machine required.',
+  description: 'Interoperable QR payments across MasterCard and Visa. Dynamic or static QR codes — no POS machine required.',
 })
 
 // Service list for this page — "Field Services & Terminal Deployment" renamed to "Field Services & QR Deployment" per client (Dec 2026).
 const features = [
-  "Supports Card Schemes like RUPAY, MasterCard, Visa and American Express",
+  "Supports Card Schemes like MasterCard, Visa and American Express",
   "On Us Connectivity",
   "PCI-DSS Certified Infrastructure",
   "Inter-Change Calculation",
@@ -21,7 +21,7 @@ const features = [
 ]
 
 const featureIcons = {
-  'Supports Card Schemes like RUPAY, MasterCard, Visa and American Express': CreditCard,
+  'Supports Card Schemes like MasterCard, Visa and American Express': CreditCard,
   'On Us Connectivity': Shield,
   'PCI-DSS Certified Infrastructure': Shield,
   'Inter-Change Calculation': RefreshCw,
@@ -42,7 +42,7 @@ export default function BharatQRPage() {
         icon: QrCode,
         title: "Decoding the Puzzle to Swift Payment",
         paragraphs: [
-          "We also offer cashless payment solutions that promote digital transactions. We provide Bharat QR services to all our merchants, which allows customers to make payments to you with the help of a dynamic or static QR code. This solution is interoperable among major card schemes like MasterCard, Visa, RuPay, etc.",
+          "We also offer cashless payment solutions that promote digital transactions. We provide Bharat QR services to all our merchants, which allows customers to make payments to you with the help of a dynamic or static QR code. This solution is interoperable among major card schemes like MasterCard, Visa, etc.",
           "As a merchant, if you don't have a POS machine installed at your facility, you can simply use the QR code on your cash counter and receive payments through this medium. This way, you can easily escape the hassles of maintaining records of charge slips. Instead, you simply get the notification on your Bharat QR app.",
         ],
       }}

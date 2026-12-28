@@ -8,7 +8,7 @@ export const metadata = pageMeta("/products/POS-MPOS", {
 })
 
 const features = [
-  'Supports Card Schemes like RUPAY, MasterCard, Visa and American Express',
+  'Supports Card Schemes like MasterCard, Visa and American Express',
   'On Us Connectivity',
   'PCI-DSS Certified Infrastructure',
   'Inter-Change Calculation',
@@ -21,7 +21,7 @@ const features = [
 ]
 
 const featureIcons = {
-  'Supports Card Schemes like RUPAY, MasterCard, Visa and American Express': CreditCard,
+  'Supports Card Schemes like MasterCard, Visa and American Express': CreditCard,
   'On Us Connectivity': Shield,
   'PCI-DSS Certified Infrastructure': Shield,
   'Inter-Change Calculation': RefreshCw,
