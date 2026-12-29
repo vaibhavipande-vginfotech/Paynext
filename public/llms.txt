@@ -13,10 +13,9 @@ PayNext Private Limited is a B2B payment technology partner headquartered in Mum
 - Average implementation timeline: 1 week
 - Multi-acquirer infrastructure support; cloud-native / on-premise / hybrid deployment
 - Designed to work with Visa, Mastercard, NPCI, and American Express ecosystems. PCI-DSS compliant infrastructure.
-- Clients include: Pine Labs, CC Avenue, Cashfree, PayGlocal, Chalo, YES Bank, Federal Bank, EnKash, Rapipay, Goa State Co-operative Bank, PhonePe, Adyen, MSC State Co-operative Bank, Airtel Payments Bank
 
 ## Core platforms
-- [PerseusPay](https://paynext.co.in/products#perseuspay): Core Switching & Card Processing Platform — multi-channel acquiring (POS, SoftPOS, IPG, NCMC, NETC, Micro ATM, UPI, IMPS), card management & issuance processing, DCC & MCC transaction support, high-success-rate MPI, domestic & international processing. "One Switch. Every Channel. Total Control."
+- [PerseusPay](https://paynext.co.in/products#perseuspay): Core Switching & Card Processing Platform — multi-channel acquiring (POS, SoftPOS, IPG, NCMC, NETC, Micro ATM, UPI, IMPS), card management & issuance processing, standing instruction (SI), DCC & MCC transaction support, high-success-rate MPI, domestic & international processing. "One Switch. Every Channel. Total Control."
 - [VISTA](https://paynext.co.in/platform/vista): Acquiring Management Platform — merchant onboarding & inventory management, transaction-level interchange calculation, domestic/international/DCC/MCC analytics, network cost breakup, merchant & aggregator payout, fraud, risk, refund & dispute management. "Control the Entire Acquiring Lifecycle."
 - [Europa](https://paynext.co.in/products#europa): Payment Orchestration Platform — dynamic multi-bank routing, API-based rule engine, routing based on pricing & success rate, improved authorization & cost optimization. "Route Smarter. Convert Better."
 
