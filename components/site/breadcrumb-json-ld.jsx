@@ -9,7 +9,6 @@ import { SITE_URL } from "@/lib/seo"
 const LABELS = {
   platform: "PayNext+ Platform",
   vista: "VISTA",
-  intelligence: "Intelligence Layer",
   products: "Products",
   "POS-MPOS": "POS / MPOS",
   "E-commerceGateway": "E-Commerce Gateway",

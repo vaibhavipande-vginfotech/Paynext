@@ -7,7 +7,6 @@ const routes = [
   "",
   "/platform",
   "/platform/vista",
-  "/platform/intelligence",
   "/products",
   "/solutions",
   "/solutions/atm-switching",
